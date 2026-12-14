@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CBRM – Altfragen-Video &amp; Podcast</title>
+<style>
+  :root { --bg:#0f1115; --card:#171a21; --line:#272b35; --ink:#e8e6e1; --mute:#9aa0aa; --acc:#e0b15c; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:1180px; margin:0 auto; padding:32px 20px 60px; }
+  header h1 { font-size:clamp(1.5rem,3vw,2.1rem); margin:0 0 4px; letter-spacing:-.01em; }
+  header p { margin:0; color:var(--mute); }
+  nav { display:flex; gap:8px; margin:20px 0 28px; flex-wrap:wrap; }
+  nav a { color:var(--ink); text-decoration:none; border:1px solid var(--line); padding:6px 14px; border-radius:999px; font-size:.92rem; }
+  nav a:hover { border-color:var(--acc); color:var(--acc); }
+  section { margin-bottom:40px; }
+  h2 { font-size:1.2rem; margin:0 0 6px; }
+  h2 span { color:var(--acc); font-weight:600; }
+  .sub { color:var(--mute); margin:0 0 14px; font-size:.95rem; }
+  .langs { display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; margin-bottom:12px; }
+  .langs button { background:none; border:0; color:var(--mute); padding:5px 14px; cursor:pointer; font:inherit; font-size:.9rem; }
+  .langs button.on { background:var(--acc); color:#111; font-weight:600; }
+  .vid-frame { background:#0b0d10; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  .vid-frame iframe { display:block; width:100%; height:760px; border:0; }
+  .vid-frame.fs { position:fixed; inset:0; border-radius:0; z-index:10000; border:0; }
+  .vid-frame.fs iframe { height:100vh !important; height:100dvh !important; }
+  .pod { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; }
+  .pod audio { width:100%; margin-top:6px; }
+  .pod .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; align-items:center; }
+  .pod .row button, .pod .row a { background:none; border:1px solid var(--line); color:var(--ink); border-radius:8px; padding:5px 12px; cursor:pointer; font:inherit; font-size:.88rem; text-decoration:none; }
+  .pod .row button:hover, .pod .row a:hover { border-color:var(--acc); }
+  .pod .row label { color:var(--mute); font-size:.88rem; }
+  footer { color:var(--mute); font-size:.85rem; border-top:1px solid var(--line); padding-top:16px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Computer-Based River Modelling</h1>
+    <p>Lernvideo zu den Altfragen (2D) und Podcast zum Stoff</p>
+  </header>
+  <nav>
+    <a href="#video">▶ Altfragen-Video</a>
+    <a href="#podcast">🎧 Podcast</a>
+  </nav>
+
+  <section id="video">
+    <h2><span>1</span> Altfragen-Video (2D)</h2>
+    <p class="sub">26 Prüfungsfragen in 26 Kapiteln, mit Sprecher, Denkpause und Vollbild (Taste F, Esc beendet).</p>
+    <div class="langs" role="group" aria-label="Sprache">
+      <button data-lang="de">Deutsch</button><button data-lang="en">English</button>
+    </div>
+    <div class="vid-frame" id="vbox">
+      <iframe id="vfr" title="CBRM Altfragen-Video" allow="fullscreen; autoplay" allowfullscreen></iframe>
+    </div>
+  </section>
+
+  <section id="podcast">
+    <h2><span>2</span> Podcast: The Physics of Computer River Modeling</h2>
+    <p class="sub">Englisch, Audio (ca. 60 min).</p>
+    <div class="pod">
+      <audio id="pod" controls preload="metadata" src="podcast.m4a"></audio>
+      <div class="row">
+        <button data-skip="-15">⟲ 15 s</button>
+        <button data-skip="30">30 s ⟳</button>
+        <label>Tempo
+          <select id="rate">
+            <option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>1.75</option><option>2</option>
+          </select>
+        </label>
+        <a href="podcast.m4a" download>Herunterladen (.m4a)</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>Lernmaterial für die Prüfungsvorbereitung CBRM.</footer>
+</main>
+<script>
+(() => {
+  const fr = document.getElementById('vfr'), box = document.getElementById('vbox');
+  const btns = document.querySelectorAll('.langs button');
+  let lang = 'de';
+  try { if (localStorage.getItem('cbrm-lang') === 'en') lang = 'en'; } catch (e) {}
+  if (location.hash === '#en') lang = 'en';
+  const mark = () => btns.forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
+  const send = () => { try { fr.contentWindow.postMessage({ type: 'cbrm-lang', lang }, '*'); } catch (e) {} };
+  btns.forEach(b => b.addEventListener('click', () => {
+    lang = b.dataset.lang; mark(); send();
+    try { localStorage.setItem('cbrm-lang', lang); } catch (e) {}
+  }));
+  mark();
+  fr.addEventListener('load', send);
+  fr.src = 'video.html#' + lang;
+  addEventListener('message', e => {
+    if (e.source !== fr.contentWindow) return;
+    const d = e.data || {};
+    if (d.type === 'cbrm-video-h' && d.h > 200) fr.style.height = Math.ceil(d.h) + 'px';
+    if (d.type === 'cbrm-video-fs') { box.classList.toggle('fs', !!d.on); document.documentElement.style.overflow = d.on ? 'hidden' : ''; }
+  });
+
+  const a = document.getElementById('pod');
+  const KEY = 'cbrm-podcast-pos';
+  a.addEventListener('loadedmetadata', () => { try { const t = +localStorage.getItem(KEY); if (t > 5 && t < a.duration - 5) a.currentTime = t; } catch (e) {} });
+  a.addEventListener('timeupdate', () => { try { localStorage.setItem(KEY, a.currentTime | 0); } catch (e) {} });
+  document.querySelectorAll('[data-skip]').forEach(b => b.addEventListener('click', () => { a.currentTime = Math.max(0, a.currentTime + +b.dataset.skip); }));
+  document.getElementById('rate').addEventListener('change', e => { a.playbackRate = +e.target.value; });
+})();
+</script>
+</body>
+</html>
