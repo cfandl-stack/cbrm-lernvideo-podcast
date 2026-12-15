@@ -45,6 +45,7 @@ button,select{font:inherit;color:inherit}
 .chip b{display:block;font:600 16px/1.22 "Space Grotesk",Inter,sans-serif;color:var(--ink)}
 .chip .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:3px;font-size:12px;color:var(--mut)}
 .chip .fbadge{background:rgba(244,208,111,.18);color:var(--gold);border:1px solid rgba(244,208,111,.5);border-radius:5px;padding:1px 7px;font-weight:600}
+.chip .nbadge{background:rgba(192,132,252,.18);color:var(--violet);border:1px solid rgba(192,132,252,.5);border-radius:5px;padding:1px 7px;font-weight:600}
 .chip .qbadge{background:var(--gold);color:#141004;border-radius:5px;padding:1px 7px;font-weight:700}
 .chip .abadge{background:rgba(110,231,183,.18);color:var(--mint);border:1px solid rgba(110,231,183,.45);border-radius:5px;padding:1px 7px;font-weight:600}
 
@@ -68,6 +69,8 @@ button,select{font:inherit;color:inherit}
 .tl{display:flex;gap:2px;height:36px;align-items:center;cursor:pointer}
 .seg{height:7px;background:var(--line);border-radius:4px;position:relative;overflow:hidden;flex-basis:0;transition:height .12s}
 .seg.fmark{background:#3b3522}
+.seg.nmark{background:#322446}
+.seg.fmark.nmark{background:#433142}
 .seg i{position:absolute;left:0;top:0;bottom:0;background:var(--blue)}
 .seg.on{height:12px}
 .seg.on i{background:var(--gold)}
@@ -83,10 +86,12 @@ select:hover,.tog:hover{border-color:var(--blue)}
 .hint{color:var(--mut);font-size:13.5px;margin:0 0 6px}
 
 .below{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:28px;padding:14px 0 56px}
-.toc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.toc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .toc-head h3{font-size:16px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.toc-filters{display:flex;gap:6px;flex-wrap:wrap}
 .filter-btn{height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--mut);font-size:12px;font-weight:600;cursor:pointer}
 .filter-btn[aria-pressed=true]{background:rgba(244,208,111,.18);color:var(--gold);border-color:rgba(244,208,111,.55)}
+#nOnly[aria-pressed=true]{background:rgba(192,132,252,.2);color:var(--violet);border-color:rgba(192,132,252,.6)}
 .toc ol,.tr ol{list-style:none;margin:0;padding:0}
 .toc{max-height:70vh;overflow-y:auto;padding-right:6px}
 .toc::-webkit-scrollbar{width:6px}
@@ -94,6 +99,7 @@ select:hover,.tog:hover{border-color:var(--blue)}
 .toc button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:8px 10px;margin-bottom:3px;border-radius:10px;background:none;border:1px solid transparent;cursor:pointer;font-size:14px;line-height:1.35;color:var(--mut)}
 .toc button .num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
 .toc button .ftag{display:inline-block;margin-left:5px;font-size:11px;padding:1px 6px;border-radius:4px;background:rgba(244,208,111,.16);color:var(--gold);vertical-align:middle}
+.toc button .ntag{display:inline-block;margin-left:5px;font-size:11px;padding:1px 6px;border-radius:4px;background:rgba(192,132,252,.18);color:var(--violet);vertical-align:middle;font-weight:600}
 .toc button:hover{background:var(--panel);color:var(--ink)}
 .toc .on button{background:var(--panel2);border-color:var(--line);color:var(--ink)}
 .toc .on button .num{background:var(--gold);color:#141004}
@@ -145,9 +151,9 @@ select:hover,.tog:hover{border-color:var(--blue)}
   <div>
     <h1>
       <span data-de="CBRM Altfragen – 2D Erklärvideo" data-en="CBRM Exam Questions – 2D Explainer">CBRM Altfragen – 2D Erklärvideo</span>
-      <span class="pill-tag" data-de="26 Prüfungsfragen · Tafel-Stil" data-en="26 Exam Questions · Chalkboard">26 Prüfungsfragen · Tafel-Stil</span>
+      <span class="pill-tag" data-de="34 Prüfungsfragen · Tafel-Stil" data-en="34 Exam Questions · Chalkboard">34 Prüfungsfragen · Tafel-Stil</span>
     </h1>
-    <p data-de="Alle 26 Altfragen aus der Fragensammlung im animierten 2D-Tafelstil: erst die Prüfungsfrage mit Denkpause, dann Skizze, Formel und Musterantwort Schritt für Schritt." data-en="All 26 exam questions from the collection in animated 2D chalkboard style: first the exam question with a think pause, then sketch, formula and model answer step by step."></p>
+    <p data-de="Alle 34 Altfragen (26 Klassiker + 8 neue Fragen aus der Prüfung 16.12.2025 als Q27–Q34) im animierten 2D-Tafelstil: erst die Prüfungsfrage mit Denkpause, dann Skizze, Formel und Musterantwort Schritt für Schritt." data-en="All 34 exam questions (26 classics + 8 new questions from the 16.12.2025 exam as Q27–Q34) in animated 2D chalkboard style: first the exam question with a think pause, then sketch, formula and model answer step by step."></p>
   </div>
   <div class="top-r">
     <div class="lang" role="group" aria-label="Sprache">
@@ -165,6 +171,7 @@ select:hover,.tog:hover{border-color:var(--blue)}
         <div class="meta">
           <span id="chr"></span>
           <span id="chf" class="fbadge" hidden></span>
+          <span id="chn25" class="nbadge" hidden></span>
           <span id="chm"></span>
         </div>
       </div>
@@ -203,8 +210,11 @@ select:hover,.tog:hover{border-color:var(--blue)}
   <div class="below">
     <div>
       <div class="toc-head">
-        <h3 data-de="Alle 26 Altfragen" data-en="All 26 Exam Questions">Alle 26 Altfragen</h3>
-        <button class="filter-btn" id="fOnly" aria-pressed="false" data-de="Nur Formeln (5)" data-en="Formulas only (5)"></button>
+        <h3 data-de="Alle 34 Altfragen" data-en="All 34 Exam Questions">Alle 34 Altfragen</h3>
+        <div class="toc-filters">
+          <button class="filter-btn" id="nOnly" aria-pressed="false" data-de="Neu 2025 (8)" data-en="New 2025 (8)"></button>
+          <button class="filter-btn" id="fOnly" aria-pressed="false" data-de="Formeln (7)" data-en="Formulas (7)"></button>
+        </div>
       </div>
       <nav class="toc"><ol id="toc"></ol></nav>
     </div>
@@ -216,7 +226,7 @@ select:hover,.tog:hover{border-color:var(--blue)}
       <h2 id="trh"></h2>
       <div class="ref" id="trr"></div>
       <ol id="trl"></ol>
-      <p class="note" data-de="Grundlage: CBRM_Altfragen_komplett_2026-12-12.pdf (alle 26 zusammengeführten Prüfungsfragen, geprüft an den Vorlesungsfolien). Die fünf mit „Formel können“ markierten Fragen entsprechen der VO-Ankündigung (Strickler, Froude, CFL)." data-en="Source: CBRM_Altfragen_komplett_2026-12-12.pdf (all 26 merged old exam questions, verified against the lecture slides). The five questions tagged “memorize formula” match the lecture announcement (Strickler, Froude, CFL)."></p>
+      <p class="note" data-de="Grundlage: CBRM_Altfragen_komplett_2026-12-14.pdf (26 ursprüngliche Prüfungsfragen + 8 neue Fragen aus der Altprüfung 16.12.2025 als Q27–Q34, geprüft an den Vorlesungsfolien). Die sieben mit „Formel können“ markierten Fragen entsprechen der VO-Ankündigung (Strickler, Froude, CFL)." data-en="Source: CBRM_Altfragen_komplett_2026-12-14.pdf (26 original exam questions + 8 new questions from the 16.12.2025 exam as Q27–Q34, verified against the lecture slides). The seven questions tagged “memorize formula” match the lecture announcement (Strickler, Froude, CFL)."></p>
     </section>
   </div>
 </main>
@@ -451,13 +461,22 @@ const M={
   /* Exam question opener card drawn cleanly on blackboard for step 0 */
   qCard(ctx,ch,st,t,subText){
     const p=prog(st,0,.55);
-    const y=118;
-    this.panel(ctx,90,y,1100,192,{stroke:ch.f?C.gold:C.blue,fill:'rgba(16,24,36,0.92)',lw:2.2,r:16,alpha:p,glow:true});
-    this.badge(ctx,L('PRÜFUNGSFRAGE ','EXAM QUESTION ')+ch.n+' / 26',118,y+20,{col:C.gold,bg:C.goldG,border:C.gold,size:13,alpha:p});
-    if(ch.f)this.badge(ctx,L('FORMEL KÖNNEN','MEMORIZE FORMULA'),345,y+20,{col:C.coral,bg:C.coralG,border:C.coral,size:13,alpha:p});
-    this.text(ctx,L(ch.qde,ch.qen),118,y+58,{size:22,col:C.ink,head:true,bold:true,maxW:1044,lh:31,alpha:p});
+    const qTxt=L(ch.qde,ch.qen);
+    const longQ=qTxt.length>310;
+    const y=114, h=longQ?234:192;
+    this.panel(ctx,90,y,1100,h,{stroke:ch.f?C.gold:(ch.n25?C.violet:C.blue),fill:'rgba(16,24,36,0.92)',lw:2.2,r:16,alpha:p,glow:true});
+    this.badge(ctx,L('PRÜFUNGSFRAGE ','EXAM QUESTION ')+ch.n+' / '+CH.length,118,y+18,{col:C.gold,bg:C.goldG,border:C.gold,size:13,alpha:p});
+    let bx=352;
+    if(ch.f){
+      this.badge(ctx,L('FORMEL KÖNNEN','MEMORIZE FORMULA'),bx,y+18,{col:C.coral,bg:C.coralG,border:C.coral,size:13,alpha:p});
+      bx+=de()?158:184;
+    }
+    if(ch.n25){
+      this.badge(ctx,L('NEU · PRÜFUNG 16.12.2025','NEW · EXAM 16.12.2025'),bx,y+18,{col:C.violet,bg:C.violetG,border:C.violet,size:13,alpha:p});
+    }
+    this.text(ctx,qTxt,118,y+54,{size:longQ?17.5:22,col:C.ink,head:true,bold:true,maxW:1044,lh:longQ?24.5:31,alpha:p});
     if(subText){
-      this.text(ctx,subText,640,y+210,{size:16,col:C.mut,align:'center',alpha:prog(st,.35,.5)});
+      this.text(ctx,subText,640,y+h+16,{size:15.5,col:C.mut,align:'center',alpha:prog(st,.35,.5)});
     }
   }
 };
@@ -2807,6 +2826,699 @@ CH.push({
   }
 });
 
+/* ==================== Q27 (NEU 2025): CFL Channel 12 km (Explicit & Implicit) ==================== */
+CH.push({
+  n:27, f:true, n25:true,
+  t:['CFL Kanal 12 km: explizit (a) & implizit (b)','CFL channel 12 km: explicit (a) & implicit (b)'],
+  r:['VO 2.1 · S. 40–44 (Prüfung 16.12.2025)','Lecture 2.1 · p. 40–44 (Exam 16.12.2025)'],
+  qde:'Ein gerader Gerinneabschnitt (Rechteckquerschnitt) soll hydrodynamisch berechnet werden. Eigenschaften: Länge 12 km, Breite 180 m, Tiefe 2,5 m. Das 2D-Rechennetz besteht aus quadratischen Zellen von 1 × 1 m (längs × quer), exakt in Fließrichtung ausgerichtet. Nach der stationären Berechnung ist die höchste Fließgeschwindigkeit 3 m/s. a) Berechne den maximalen numerischen Zeitschritt für ein 2D-Modell mit expliziter Zeitdiskretisierung (g = 10 m/s²). b) Bestimme den maximalen numerischen Zeitschritt für ein Modell mit impliziter Zeitdiskretisierung.',
+  qen:'A straight channel reach (rectangular cross section) should be calculated hydrodynamically under flow conditions. It has the following properties: length 12 km, width 180 m, depth 2.5 m. The 2D calculation mesh consists of square cells of 1 × 1 m (longitudinal × lateral), which are perfectly aligned with the flow direction. After the steady-state calculations are finished, the highest flow velocity is 3 m/s. a) Calculate the maximum numerical time step during computations with a 2D hydrodynamic model which employs an explicit method for time discretization (g = 10 m/s²). b) Determine the maximum numerical time step for a model using an implicit method for time discretization.',
+  s:[
+    ['Frage 27 – Start der 8 neuen Fragen aus der Prüfung vom 16. Dezember 2025, mit Pflichtformel! Gerinne: Länge 12 km, Breite 180 m, Tiefe 2,5 m, 2D-Netz mit 1 mal 1 m Zellen, maximale Geschwindigkeit 3 m/s, g = 10 m/s². Teil a: maximaler Zeitschritt für explizite Zeitdiskretisierung. Teil b: maximaler Zeitschritt für implizite Zeitdiskretisierung.',
+     'Question 27 – start of the 8 new questions from the 16 December 2025 exam, memorize-formula calculation! Channel: length 12 km, width 180 m, depth 2.5 m, 2D mesh of 1 by 1 m cells, max velocity 3 m/s, g = 10 m/s². Part a: maximum time step for explicit time discretization. Part b: maximum time step for implicit time discretization.','','q'],
+    ['Teil a, explizit: Länge 12 km und Breite 180 m sind wieder reine Ablenkung! Wir brauchen nur Δx = 1 m, h = 2,5 m, u = 3 m/s und g = 10 m/s². Erst c = √(g · h) = √(10 · 2,5) = √25 = 5 m/s. Dann CFL: Δt ≤ Δx / (u + c) = 1 m durch (3 + 5) m/s = 1/8 = 0,125 Sekunden.',
+     'Part a, explicit: length 12 km and width 180 m are pure distractors again! We only need Δx = 1 m, h = 2.5 m, u = 3 m/s and g = 10 m/s². First c = √(g · h) = √(10 · 2.5) = √25 = 5 m/s. Then CFL: Δt ≤ Δx / (u + c) = 1 m over (3 + 5) m/s = 1/8 = 0.125 seconds.',
+     'a) c = √(10·2.5) = 5 m/s<br>Δt ≤ 1 / (3 + 5) = <b>0.125 s</b>'],
+    ['Teil b, implizit: Für ein implizites Verfahren gibt es KEIN CFL-basiertes Stabilitätslimit! Implizite Verfahren gelten hinsichtlich des CFL-Kriteriums als unbedingt stabil – es existiert also keine theoretische Obergrenze des Zeitschritts aus Stabilitätsgründen.',
+     'Part b, implicit: for an implicit time discretization there is NO CFL-based maximum time step! Implicit methods are unconditionally stable with respect to the CFL criterion – so there is no theoretical maximum time step imposed by stability.',
+     ['b) Implizit: <b>kein CFL-Limit</b> (unbedingt stabil!)','b) Implicit: <b>no CFL limit</b> (unconditionally stable!)']],
+    ['In der Praxis wird der implizite Zeitschritt aber trotzdem begrenzt – und zwar durch zwei Dinge: erstens Genauigkeitsanforderungen, also die zeitliche Auflösung für Abflussganglinien und Wellenausbreitung, und zweitens ein akzeptables Maß an numerischer Dämpfung. Merksatz: Implizit wählt man Δt nach Genauigkeit und physikalischer Relevanz, nicht nach Stabilität.',
+     'In practice, however, an implicit time step is still limited by two factors: first, accuracy requirements – the temporal resolution needed to represent flow dynamics like hydrographs and wave propagation – and second, acceptable levels of numerical damping. Key rule: choose Δt for accuracy and physical relevance, not numerical stability.',
+     ['Praxisgrenzen: 1. Genauigkeit (Ganglinien/Wellen) · 2. num. Dämpfung','Practical limits: 1. Accuracy (hydrographs/waves) · 2. num. damping']]
+  ],
+  draw(ctx,si,st,T){
+    if(si===0){
+      M.qCard(ctx,this,st,T,L('Zweiteilige Aufgabe: Teil a) CFL rechnen, Teil b) implizite Grenzen genau benennen!','Two-part task: Part a) compute CFL, Part b) state implicit time-step limits clearly!'));
+      M.panel(ctx,160,404,960,126,{stroke:C.gold,fill:'rgba(244,208,111,0.07)',r:12});
+      M.text(ctx,'L = 12 km · B = 180 m · h = 2.5 m · Δx = 1 m · u = 3 m/s · g = 10 m/s²',640,432,{size:17.5,col:C.ink,mono:true,bold:true,align:'center'});
+      M.text(ctx,L('a) Explizit: Δt_max = ?     |     b) Implizit: Δt_max = ?','a) Explicit: Δt_max = ?     |     b) Implicit: Δt_max = ?'),640,478,{size:20,col:C.gold,mono:true,bold:true,align:'center'});
+      return;
+    }
+    /* Left panel: Part (a) Explicit CFL calculation with distractor strikethrough */
+    const pA=si===1?prog(st,0,.6):1;
+    M.panel(ctx,70,114,545,470,{stroke:si===1?C.mint:C.border,lw:si===1?2.6:1.6,glow:si===1,alpha:pA,title:L('a) Explizite Zeitdiskretisierung (CFL)','a) Explicit Time Discretization (CFL)'),titleCol:C.mint});
+    const vals=[
+      {k:'L = 12 km', d:L('Ablenkung!','Distractor!'), bad:true},
+      {k:'B = 180 m', d:L('Ablenkung!','Distractor!'), bad:true},
+      {k:'Δx = 1 m · u = 3 m/s', d:L('Zelle & max. v','Cell & max v'), bad:false, col:C.gold},
+      {k:'h = 2.5 m · g = 10 m/s²', d:L('Tiefe & g','Depth & g'), bad:false, col:C.blue}
+    ];
+    vals.forEach((v,i)=>{
+      const y=164+i*50;
+      M.panel(ctx,94,y,497,40,{stroke:v.bad?C.coral:v.col,fill:v.bad?'rgba(255,107,107,0.07)':'rgba(255,255,255,0.04)',lw:1.5,r:8,alpha:pA});
+      M.text(ctx,v.k,112,y+10,{size:15.5,col:v.bad?C.mut:C.ink,mono:true,bold:true,alpha:pA});
+      M.text(ctx,v.d,574,y+11,{size:13.5,col:v.bad?C.coral:v.col,align:'right',bold:true,alpha:pA});
+      if(v.bad){
+        const cp=si===1?prog(st,.3+i*.2,.45):1;
+        M.crossOut(ctx,102,y+6,145,28,cp,C.coral);
+      }
+    });
+    const aCalc=si===1?prog(st,.75,.6):1;
+    M.panel(ctx,94,376,497,72,{stroke:C.blue,fill:C.blueG,lw:1.8,r:10,alpha:aCalc});
+    M.math(ctx,'c = √(g · h) = √(10 · 2.5) = √25 = 5 m/s',342,398,{size:20,col:C.blue,align:'center',alpha:aCalc});
+    M.panel(ctx,94,462,497,98,{stroke:C.mint,fill:C.mintG,lw:2.4,r:12,glow:si===1,alpha:aCalc});
+    M.math(ctx,'Δt ≤ Δx / (u + c) = 1 m / (3 + 5) m/s',342,474,{size:18.5,col:C.gold,align:'center',alpha:aCalc});
+    M.math(ctx,'Δt ≤ 1 / 8 s  =  0.125 s',342,514,{size:26,col:C.mint,align:'center',alpha:aCalc});
+
+    /* Right panel: Part (b) Implicit — unconditionally stable + practical limits */
+    const pB=si>=2?(si===2?prog(st,0,.6):1):.26;
+    M.panel(ctx,640,114,570,470,{stroke:si>=2?C.violet:C.border,lw:si>=2?2.6:1.6,glow:si>=2,alpha:pB,title:L('b) Implizite Zeitdiskretisierung','b) Implicit Time Discretization'),titleCol:C.violet});
+    M.panel(ctx,666,164,518,92,{stroke:C.mint,fill:C.mintG,lw:2,r:10,alpha:pB});
+    M.text(ctx,L('Kein theoretisches Stabilitäts-Limit!','No theoretical stability limit!'),925,178,{size:19,col:C.mint,bold:true,align:'center',alpha:pB});
+    M.text(ctx,L('Implizit = unbedingt stabil bez. CFL-Kriterium','Implicit = unconditionally stable w.r.t. CFL criterion'),925,214,{size:15,col:C.ink,align:'center',alpha:pB});
+
+    /* Animated hydrograph: True peak vs coarse Δt (clipped/damped) */
+    const p3=si===3?prog(st,0,.6):(si===2?.45:.2);
+    M.panel(ctx,666,274,518,162,{stroke:si===3?C.gold:C.border,fill:'rgba(10,16,26,0.9)',lw:1.8,r:10,alpha:p3});
+    M.text(ctx,L('Praxis: Zu großes Δt schneidet Ganglinie & dämpft!','Practice: Too large Δt clips hydrograph & damps peak!'),684,284,{size:14,col:C.gold,bold:true,alpha:p3});
+    const gx0=706, gx1=1154, gy0=418, gh=80;
+    M.axes(ctx,gx0,gy0,gx1-gx0,gh,{col:C.mut,xLab:'t',yLab:'Q',prog:p3});
+    const exactPts=[], coarsePts=[];
+    for(let k=0;k<=80;k++){
+      const u=k/80, xx=lerp(gx0,gx1,u);
+      const qVal=Math.exp(-Math.pow((u-.44)/.11,2));
+      exactPts.push([xx,gy0-8-qVal*68]);
+    }
+    M.path(ctx,exactPts,{col:C.blue,lw:2.8,alpha:p3});
+    /* Coarse sampled points with numerical damping */
+    const stepN=6;
+    for(let k=0;k<=stepN;k++){
+      const u=k/stepN, xx=lerp(gx0,gx1,u);
+      const qVal=0.68*Math.exp(-Math.pow((u-.47)/.15,2));
+      coarsePts.push([xx,gy0-8-qVal*68]);
+    }
+    const pulse=.7+.3*Math.sin(T*3);
+    M.path(ctx,coarsePts,{col:C.coral,lw:2.8,dash:[6,4],alpha:p3*pulse});
+    coarsePts.forEach(pt=>M.dot(ctx,pt[0],pt[1],4.5,C.coral,p3));
+    M.text(ctx,L('feines Δt (genau)','fine Δt (accurate)'),1010,322,{size:12.5,col:C.blue,bold:true,alpha:p3});
+    M.text(ctx,L('grobes Δt (gedämpft)','coarse Δt (damped)'),1010,342,{size:12.5,col:C.coral,bold:true,alpha:p3});
+
+    /* Practical limit summary box */
+    M.panel(ctx,666,450,518,112,{stroke:si===3?C.gold:C.border,fill:si===3?C.goldG:C.panel,lw:2,r:10,alpha:p3});
+    M.text(ctx,L('Begrenzung in der Praxis durch:\n1. Genauigkeit (zeitl. Auflösung für Ganglinien & Wellen)\n2. Akzeptable numerische Dämpfung\n→ Wahl nach Genauigkeit & Physik, NICHT Stabilität!','Limited in practice by:\n1. Accuracy (temporal resolution of hydrographs & waves)\n2. Acceptable numerical damping\n→ Choose by accuracy & physics, NOT stability!'),686,462,{size:14,col:C.ink,bold:true,lh:23,alpha:p3});
+  }
+});
+
+/* ==================== Q28 (NEU 2025): CFL Channel 5 km (Explicit) ==================== */
+CH.push({
+  n:28, f:true, n25:true,
+  t:['CFL Kanal 5 km (Δt ≤ 0,125 s · Angabe-Hinweis)','CFL channel 5 km (Δt ≤ 0.125 s · wording note)'],
+  r:['VO 2.1 · S. 43–44 (Prüfung 16.12.2025)','Lecture 2.1 · p. 43–44 (Exam 16.12.2025)'],
+  qde:'Ein Gerinneabschnitt (Rechteckquerschnitt) soll hydrodynamisch berechnet werden. Eigenschaften: Länge 5 km, Breite 45 m, Tiefe 2,5 m. Das 1D-Rechennetz besteht aus Rechteckzellen von 1 × 1 m, exakt in Fließrichtung ausgerichtet. Nach der stationären Berechnung ist die höchste Fließgeschwindigkeit 3 m/s. Berechne den maximalen numerischen Zeitschritt für ein 2D-Modell mit expliziter Zeitintegration (g = 10 m/s²).',
+  qen:'A channel reach (rectangular cross section) should be calculated hydrodynamically. It has the following properties: length 5 km, width 45 m, depth 2.5 m. The 1D calculation mesh consists of rectangular cells of 1 × 1 m, which are perfectly aligned with the flow direction. After the steady-state calculations are finished, the highest flow velocity is 3 m/s. Calculate the maximum numerical time step during computations with a 2D hydrodynamic model which employs an explicit method for time integration (g = 10 m/s²).',
+  s:[
+    ['Frage 28 – zweite neue CFL-Rechenaufgabe aus der Prüfung 2025! Kanal mit Länge 5 km, Breite 45 m, Tiefe 2,5 m, Zellen 1 mal 1 m, höchste Geschwindigkeit 3 m/s, g = 10 m/s². Berechne den maximalen expliziten Zeitschritt!',
+     'Question 28 – second new CFL calculation from the 2025 exam! Channel reach: length 5 km, width 45 m, depth 2.5 m, 1 by 1 m cells, max velocity 3 m/s, g = 10 m/s². Calculate the maximum explicit time step!','','q'],
+    ['Genau wie bei Frage 27 streichen wir sofort die Ablenker: Länge 5 km und Breite 45 m gehen nicht in das CFL-Kriterium ein. Mit h = 2,5 m und g = 10 m/s² ist c = √(10 · 2,5) = 5 m/s. Eingesetzt in Δt ≤ Δx / (u + c) = 1 m durch (3 + 5) m/s ergibt sich wieder exakt 0,125 Sekunden!',
+     'Just like in Question 27, immediately cross out the distractors: length 5 km and width 45 m do not enter the CFL criterion. With h = 2.5 m and g = 10 m/s², c = √(10 · 2.5) = 5 m/s. Substituting into Δt ≤ Δx / (u + c) = 1 m over (3 + 5) m/s again gives exactly 0.125 seconds!',
+     'c = √(10·2.5) = 5 m/s<br>Δt ≤ 1 / (3 + 5) = <b>0.125 s</b>'],
+    ['Wichtiger Prüfungs-Hinweis zur Angabe: Der Originaltext nennt gleichzeitig ein „1D-Rechennetz“ mit 1 mal 1 m Zellen und ein „2D-Modell“. Lass dich davon nicht verunsichern! Das explizite CFL-Limit hängt nur von Δx, u, h und g ab – das Ergebnis 0,125 Sekunden ist für beide völlig identisch.',
+     'Important exam tip on the wording: the original problem mentions both a “1D mesh” of 1 by 1 m cells and a “2D model”. Do not let that confuse you! The explicit CFL limit depends solely on Δx, u, h and g – so the result of 0.125 seconds is identical either way.',
+     ['Hinweis: „1D-Netz“ vs. „2D-Modell“ → Ergebnis bleibt <b>0,125 s</b>!','Note: “1D mesh” vs. “2D model” → result stays <b>0.125 s</b>!']]
+  ],
+  draw(ctx,si,st,T){
+    if(si===0){
+      M.qCard(ctx,this,st,T,L('Schnell-Check: Welche Zahlen streichen? Und fällt dir der kleine Widerspruch in der Angabe auf?','Quick check: Which numbers are distractors? And do you spot the wording quirk?'));
+      M.panel(ctx,210,404,860,120,{stroke:C.gold,fill:'rgba(244,208,111,0.07)',r:12});
+      M.text(ctx,'L = 5 km · B = 45 m · h = 2.5 m · Δx = 1 m · u = 3 m/s · g = 10 m/s²',640,432,{size:17.5,col:C.ink,mono:true,bold:true,align:'center'});
+      M.text(ctx,'Δt_max = ?',640,474,{size:24,col:C.gold,mono:true,bold:true,align:'center'});
+      return;
+    }
+    /* Left: Filter & exact calculation */
+    const p1=si===1?prog(st,0,.6):1;
+    M.panel(ctx,70,114,565,470,{stroke:si===1?C.mint:C.border,lw:si===1?2.6:1.6,glow:si===1,alpha:p1,title:L('Ablenker streichen & CFL rechnen','Cross Out Distractors & Solve CFL'),titleCol:C.mint});
+    const rows=[
+      {k:'L = 5 km', d:L('Ablenkung!','Distractor!'), bad:true},
+      {k:'B = 45 m', d:L('Ablenkung!','Distractor!'), bad:true},
+      {k:'Δx = 1 m', d:L('Zellgröße längs','Longitudinal cell size'), bad:false, col:C.gold},
+      {k:'u = 3 m/s · h = 2.5 m', d:L('max. v & Tiefe','Max v & depth'), bad:false, col:C.blue}
+    ];
+    rows.forEach((v,i)=>{
+      const y=164+i*50;
+      M.panel(ctx,96,y,513,40,{stroke:v.bad?C.coral:v.col,fill:v.bad?'rgba(255,107,107,0.07)':'rgba(255,255,255,0.04)',lw:1.5,r:8,alpha:p1});
+      M.text(ctx,v.k,114,y+10,{size:16,col:v.bad?C.mut:C.ink,mono:true,bold:true,alpha:p1});
+      M.text(ctx,v.d,592,y+11,{size:13.5,col:v.bad?C.coral:v.col,align:'right',bold:true,alpha:p1});
+      if(v.bad){
+        const cp=si===1?prog(st,.3+i*.22,.45):1;
+        M.crossOut(ctx,104,y+6,140,28,cp,C.coral);
+      }
+    });
+    M.panel(ctx,96,376,513,72,{stroke:C.blue,fill:C.blueG,lw:1.8,r:10,alpha:p1});
+    M.math(ctx,'c = √(10 · 2.5) = √25 = 5 m/s',352,398,{size:22,col:C.blue,align:'center',alpha:p1});
+    M.panel(ctx,96,462,513,98,{stroke:C.mint,fill:C.mintG,lw:2.5,r:12,glow:si===1,alpha:p1});
+    M.math(ctx,'Δt ≤ 1 m / (3 + 5) m/s',352,474,{size:20,col:C.gold,align:'center',alpha:p1});
+    M.math(ctx,'Δt ≤ 0.125 s',352,514,{size:28,col:C.mint,align:'center',alpha:p1});
+
+    /* Right: Wording note (1D mesh vs 2D model) + animated cell check */
+    const p2=si===2?prog(st,0,.6):.32;
+    M.panel(ctx,660,114,550,470,{stroke:si===2?C.gold:C.border,lw:si===2?2.6:1.6,glow:si===2,alpha:p2,title:L('Prüfungs-Hinweis: „1D-Netz“ vs. „2D-Modell“','Exam Note: “1D Mesh” vs. “2D Model”'),titleCol:C.gold});
+    M.panel(ctx,688,168,225,84,{stroke:C.violet,fill:C.violetG,lw:1.8,r:10,alpha:p2});
+    M.text(ctx,L('Angabe nennt:\n„1D-Rechennetz“\n(1 × 1 m)','Text mentions:\n“1D mesh”\n(1 × 1 m)'),800,180,{size:14.5,col:C.ink,bold:true,align:'center',lh:20,alpha:p2});
+    M.text(ctx,'≠ ?',935,196,{size:24,col:C.gold,bold:true,align:'center',alpha:p2});
+    M.panel(ctx,958,168,225,84,{stroke:C.blue,fill:C.blueG,lw:1.8,r:10,alpha:p2});
+    M.text(ctx,L('Frage nennt:\n„2D-Modell“\n(explizit)','Question asks:\n“2D model”\n(explicit)'),1070,180,{size:14.5,col:C.ink,bold:true,align:'center',lh:20,alpha:p2});
+
+    M.arrow(ctx,935,260,935,302,{col:C.mint,lw:3.2,alpha:p2});
+    M.panel(ctx,688,308,495,104,{stroke:C.mint,fill:C.mintG,lw:2,r:10,alpha:p2});
+    M.text(ctx,L('Kein Unterschied fürs Ergebnis!\nCFL hängt nur von Δx, u, h und g ab.\n→ In beiden Fällen gilt: Δt ≤ 0,125 s','No difference for the result!\nCFL depends only on Δx, u, h and g.\n→ In both cases: Δt ≤ 0.125 s'),935,326,{size:15.5,col:C.ink,bold:true,align:'center',lh:24,alpha:p2});
+
+    /* Animated 1 m cell */
+    const cx0=755, cwCell=180, cy=486;
+    M.panel(ctx,cx0,cy-28,cwCell,56,{stroke:C.blue,fill:C.blueG,lw:2,r:4,alpha:p2});
+    M.panel(ctx,cx0+cwCell,cy-28,cwCell,56,{stroke:C.border,fill:'rgba(255,255,255,0.03)',lw:1.5,r:4,alpha:p2});
+    const frac=(T*0.75)%1;
+    M.arrow(ctx,cx0,cy,cx0+frac*cwCell,cy,{col:C.gold,lw:3.4,alpha:p2});
+    M.dot(ctx,cx0+frac*cwCell,cy,6.5,C.gold,p2,true);
+    M.text(ctx,L('u + c = 3 + 5 = 8 m/s  →  1 m in 0,125 s','u + c = 3 + 5 = 8 m/s  →  1 m in 0.125 s'),935,532,{size:14.5,col:C.gold,bold:true,align:'center',alpha:p2});
+  }
+});
+
+/* ==================== Q29 (NEU 2025): Three Methods of Modelling Turbulent Flow ==================== */
+CH.push({
+  n:29, f:false, n25:true,
+  t:['Drei Methoden der Turbulenzmodellierung','Three methods of modelling turbulent flow'],
+  r:['VO 2.1 · S. 13–14; VO 3.1 · S. 10–12 (Prüfung 16.12.2025)','Lecture 2.1 · p. 13–14; 3.1 · p. 10–12 (Exam 16.12.2025)'],
+  qde:'Nenne und erkläre drei verschiedene Methoden, Strömung mit der zugehörigen Turbulenz zu modellieren.',
+  qen:'List and explain three different methods of modelling flow with associated turbulence.',
+  s:[
+    ['Frage 29: Nenne und erkläre drei verschiedene Methoden, eine Strömung mit der zugehörigen Turbulenz zu modellieren.',
+     'Question 29: List and explain three different methods of modelling flow with associated turbulence.','','q'],
+    ['Erstens: das Mischungswegmodell nach Prandtl. Es basiert auf Prandtls Mischungswegtheorie, ist einfach und sehr recheneffizient. Vorteile: geringer Rechenaufwand und gut geeignet für einfache Strömungssituationen. Nachteile: begrenzte Genauigkeit und ungeeignet für komplexe, stark dreidimensionale Strömungen.',
+     'First: the mixing length model after Prandtl. It is based on Prandtl’s mixing length theory, simple and computationally efficient. Pros: low computational effort, suitable for simple flow situations. Cons: limited accuracy, not suitable for complex, highly three-dimensional flows.',
+     ['1. Mischungsweg (Prandtl): einfach · (+) schnell · (−) nur einfache Strömungen','1. Mixing length (Prandtl): simple · (+) fast · (−) simple flows only']],
+    ['Zweitens: Wirbelviskositätsmodelle, wie das Smagorinsky-Modell. Turbulenzeffekte werden über eine lokale Wirbelviskosität ν_T abgebildet – weit verbreitet in 2D-Flussmodellen. Vorteile: guter Kompromiss zwischen Genauigkeit und Rechenaufwand, robust und gängig im Flussbau. Nachteile: weiterhin vereinfacht und löst keine detaillierten Turbulenzstrukturen auf.',
+     'Second: eddy-viscosity turbulence models such as the Smagorinsky model. Turbulence effects are represented by a local eddy viscosity ν_T, widely used in 2D river models. Pros: good compromise between accuracy and cost, robust and commonly applied. Cons: still simplified and cannot resolve detailed turbulent structures.',
+     ['2. Wirbelviskosität (Smagorinsky, 2D): (+) Kompromiss & robust · (−) keine Detailwirbel','2. Eddy-viscosity (Smagorinsky, 2D): (+) balanced & robust · (−) no fine eddies']],
+    ['Drittens: Zweigleichungsmodelle, wie das k-ε-Modell. Sie lösen zwei zusätzliche Transportgleichungen für die turbulente kinetische Energie k und die Dissipationsrate ε – der Standard in 3D-Modellen. Vorteile: physikalisch fundierter, für komplexe 3D-Strömungen geeignet. Nachteile: höherer Rechenaufwand, mehr Eingabeparameter und sorgfältige Kalibrierung nötig.',
+     'Third: two-equation turbulence models such as the k-ε model. They solve additional transport equations for turbulent kinetic energy k and dissipation rate ε – commonly applied in 3D hydrodynamic models. Pros: more physically based, suited for complex 3D flows. Cons: higher computational effort, more input parameters and careful calibration required.',
+     ['3. Zweigleichungsmodell (k-ε, 3D): (+) physikalisch & 3D · (−) hoher Aufwand','3. Two-equation (k-ε, 3D): (+) physically based & 3D · (−) high cost']]
+  ],
+  draw(ctx,si,st,T){
+    if(si===0){
+      M.qCard(ctx,this,st,T,L('Von einfach nach komplex: 1. Prandtl · 2. Smagorinsky (2D) · 3. k-ε (3D) – jeweils mit + und −!','From simple to complex: 1. Prandtl · 2. Smagorinsky (2D) · 3. k-ε (3D) – each with pros & cons!'));
+      const cols=[C.blue,C.gold,C.violet], labs=[L('1. Mischungsweg','1. Mixing Length'),L('2. Wirbelviskosität','2. Eddy-Viscosity'),L('3. Zweigleichung','3. Two-Equation')];
+      for(let i=0;i<3;i++){
+        const a=.45+.15*Math.sin(T*2.2+i);
+        M.panel(ctx,110+i*360,382,330,136,{stroke:cols[i],alpha:a});
+        M.text(ctx,labs[i],275+i*360,418,{size:20,col:cols[i],bold:true,align:'center',alpha:a+.2});
+        M.text(ctx,'(+)  /  (−)',275+i*360,464,{size:17,col:C.mut,align:'center',alpha:a+.2});
+      }
+      return;
+    }
+    const cols=[
+      {
+        title:L('1. Mischungsweg (Prandtl)','1. Mixing Length (Prandtl)'),
+        tag:L('Algebraisch · 0 Gleichungen','Algebraic · 0 equations'),
+        sub:L('Prandtls Mischungswegtheorie,\nsehr einfach & recheneffizient','Prandtl’s mixing length theory,\nsimple & computationally efficient'),
+        pros:L('(+) Geringer Rechenaufwand\n(+) Gut für einfache Strömungen','(+) Low computational effort\n(+) Suitable for simple flows'),
+        cons:L('(−) Begrenzte Genauigkeit\n(−) Nicht für komplexe 3D-Strömung','(−) Limited accuracy\n(−) Not for complex 3D flows'),
+        cost:.24, col:C.blue
+      },
+      {
+        title:L('2. Wirbelviskosität (Smagorinsky)','2. Eddy-Viscosity (Smagorinsky)'),
+        tag:L('Lokales ν_T · Standard in 2D','Local ν_T · widely used in 2D'),
+        sub:L('Turbulenz über lokale Wirbel-\nviskosität, typisch in 2D-Modellen','Turbulence via local eddy viscosity,\nwidely applied in 2D models'),
+        pros:L('(+) Guter Kompromiss Genauigkeit/Zeit\n(+) Robust & gängig im Flussbau','(+) Good accuracy / cost compromise\n(+) Robust & common in river models'),
+        cons:L('(−) Weiterhin vereinfacht\n(−) Keine detaillierten Wirbel','(−) Still based on simplifications\n(−) Cannot resolve fine eddies'),
+        cost:.56, col:C.gold
+      },
+      {
+        title:L('3. Zweigleichungsmodell (k-ε)','3. Two-Equation Model (k-ε)'),
+        tag:L('Transportgl. k & ε · Standard in 3D','Transport eqs. k & ε · standard 3D'),
+        sub:L('2 Zusatz-Transportgleichungen:\nturb. Energie k & Dissipation ε','2 extra transport equations:\nturbulent energy k & dissipation ε'),
+        pros:L('(+) Physikalisch fundierter\n(+) Für komplexe 3D-Strömungen','(+) More physically based\n(+) Suited for complex 3D flows'),
+        cons:L('(−) Höherer Rechenaufwand\n(−) Mehr Parameter & Kalibrierung','(−) Higher computational effort\n(−) More inputs & careful calibration'),
+        cost:.92, col:C.violet
+      }
+    ];
+    cols.forEach((m,i)=>{
+      const on=si>=i+1, act=si===i+1;
+      const a=on?(act?prog(st,0,.55):1):.22;
+      const x=70+i*388, y=114, w=364, h=470;
+      M.panel(ctx,x,y,w,h,{stroke:on?m.col:C.border,fill:act?'rgba(18,28,44,0.96)':C.panel,lw:act?2.8:1.6,glow:act,alpha:a,title:m.title,titleCol:m.col,titleSize:16});
+      M.badge(ctx,m.tag,x+18,y+46,{col:m.col,bg:'rgba(255,255,255,0.05)',border:m.col,size:12.5,alpha:a});
+
+      /* Mini animated flow/eddy graphic */
+      const gx=x+22, gy=y+84, gw=w-44, gh=96;
+      M.panel(ctx,gx,gy,gw,gh,{stroke:C.border,fill:'rgba(9,14,22,0.85)',lw:1.2,r:8,alpha:a});
+      if(i===0){
+        /* Smooth 1D shear profile arrows */
+        for(let k=0;k<4;k++){
+          const yy=gy+18+k*20, len=55+(3-k)*42;
+          M.arrow(ctx,gx+26,yy,gx+26+len,yy,{col:C.blue,lw:2.4,head:8,alpha:a});
+        }
+        M.text(ctx,'l_m',gx+gw-48,gy+38,{size:17,col:C.gold,bold:true,mono:true,alpha:a});
+      }else if(i===1){
+        /* 2D horizontal rotating eddies */
+        for(let k=0;k<3;k++){
+          const ex=gx+64+k*95, ey=gy+48+(k%2?-10:10), r=22;
+          ctx.save();ctx.globalAlpha*=a;ctx.strokeStyle=C.gold;ctx.lineWidth=2.2;
+          ctx.beginPath();ctx.arc(ex,ey,r,T*2+k,T*2+k+Math.PI*1.45);ctx.stroke();ctx.restore();
+          M.dot(ctx,ex+Math.cos(T*2+k+Math.PI*1.45)*r,ey+Math.sin(T*2+k+Math.PI*1.45)*r,3.5,C.gold,a);
+        }
+        M.text(ctx,'ν_T(x,y)',gx+gw-74,gy+12,{size:13.5,col:C.gold,bold:true,mono:true,alpha:a});
+      }else{
+        /* 3D layered vortices + k, ε labels */
+        for(let k=0;k<3;k++){
+          const ex=gx+48+k*70, ey=gy+52+Math.sin(T*2.5+k)*12, r=16+(k%2)*6;
+          ctx.save();ctx.globalAlpha*=a;ctx.strokeStyle=k%2?C.violet:C.blue;ctx.lineWidth=2.2;
+          ctx.beginPath();ctx.ellipse(ex,ey,r,r*.55,k*.5,T*2.6+k,T*2.6+k+Math.PI*1.5);ctx.stroke();ctx.restore();
+        }
+        M.text(ctx,'k, ε (3D)',gx+gw-78,gy+12,{size:13.5,col:C.violet,bold:true,mono:true,alpha:a});
+      }
+
+      /* Description */
+      M.text(ctx,m.sub,x+20,y+194,{size:14,col:C.mut,lh:20,alpha:a});
+
+      /* Cost meter */
+      M.text(ctx,L('Rechenaufwand:','Comp. cost:'),x+20,y+246,{size:13,col:C.mut,bold:true,alpha:a});
+      M.panel(ctx,x+146,y+248,196,12,{stroke:C.border,fill:'#0c1320',lw:1,r:6,alpha:a});
+      M.panel(ctx,x+147,y+249,194*m.cost*(act?prog(st,.2,.6):1),10,{stroke:m.col,fill:m.col,lw:0,r:5,alpha:a});
+
+      /* Pros & Cons */
+      M.panel(ctx,x+18,y+276,w-36,84,{stroke:C.mint,fill:'rgba(110,231,183,0.08)',lw:1.4,r:8,alpha:a});
+      M.text(ctx,m.pros,x+30,y+290,{size:13.8,col:C.mint,bold:true,lh:27,alpha:a});
+
+      M.panel(ctx,x+18,y+372,w-36,84,{stroke:C.coral,fill:'rgba(255,107,107,0.08)',lw:1.4,r:8,alpha:a});
+      M.text(ctx,m.cons,x+30,y+386,{size:13.8,col:C.coral,bold:true,lh:27,alpha:a});
+    });
+  }
+});
+
+/* ==================== Q30 (NEU 2025): Relaxation in Numerical Solutions ==================== */
+CH.push({
+  n:30, f:false, n25:true,
+  t:['Relaxation bei iterativen Lösungen','Relaxation in iterative solutions'],
+  r:['VO 3.1 · S. 43 (Prüfung 16.12.2025)','Lecture 3.1 · p. 43 (Exam 16.12.2025)'],
+  qde:'Erkläre den Begriff Relaxation im Zusammenhang mit der numerischen Lösung der Grundgleichungen. Welche Wirkung hat die Relaxation auf das Lösungsverhalten?',
+  qen:'Please explain the term relaxation in the context of the numerical solution of governing equations. What is the expected outcome of relaxation in terms of the solution behavior?',
+  s:[
+    ['Frage 30: Erkläre den Begriff Relaxation im Zusammenhang mit der numerischen Lösung der Grundgleichungen – und welche Wirkung hat sie auf das Lösungsverhalten?',
+     'Question 30: Explain the term relaxation in the context of the numerical solution of governing equations – and what is its expected outcome on the solution behavior?','','q'],
+    ['Relaxation ist eine numerische Technik zur Stabilisierung eines iterativen Lösungsprozesses, vor allem in der 3D-Modellierung. Statt einen neu berechneten Iterationswert schlagartig zu übernehmen – was leicht zu Schwingungen oder Divergenz führt –, dämpft man den Sprung durch Mischung mit dem alten Wert.',
+     'Relaxation is a numerical technique used to stabilize an iterative solution process, especially in 3D modelling. Instead of accepting the newly solved value in one jump – which can easily oscillate or diverge – the update is damped by blending it with the previous iteration.',
+     ['Stabilisierung iterativer 3D-Lösungsprozesse','Stabilizes iterative 3D solution processes']],
+    ['Die Relaxationsformel lautet: φ_neu = α · φ_ber + (1 − α) · φ_alt. Dabei ist φ_neu der aktualisierte Wert, φ_ber der aus den Gleichungen berechnete Wert, φ_alt der Wert der vorigen Iteration und α der Relaxationsfaktor zwischen 0 und 1. Ein kleines α dämpft stark und stabilisiert; bei α = 1 gibt es keine Unterrelaxation.',
+     'The relaxation formula is: φ_new = α · φ_calc + (1 − α) · φ_old. Here φ_new is the updated variable, φ_calc is the value obtained from solving the equations, φ_old is the value from the previous iteration, and α is the relaxation factor between 0 and 1. A smaller α damps strongly for stability; α = 1 means no under-relaxation.',
+     'φ<sub>new</sub> = α · φ<sub>calc</sub> + (1 − α) · φ<sub>old</sub><small>0 &lt; α ≤ 1</small>'],
+    ['Die entscheidende Wirkung für die Prüfung: Relaxationsfaktoren beeinflussen die Endlösung NICHT – sie sind im Ergebnis wirkungslos –, haben aber einen großen Einfluss auf die Rechengeschwindigkeit und Konvergenz! Zu kleines α kostet viele Iterationen, zu großes α gefährdet die Stabilität.',
+     'The key exam takeaway on solution behavior: relaxation factors do NOT influence the final solution – they are ultimately inert – but they have a significant influence on the computation speed and convergence! Too small α takes many iterations; too large α risks instability.',
+     ['Endlösung: <b>unverändert</b> · Rechengeschwindigkeit: <b>starker Einfluss!</b>','Final solution: <b>unchanged</b> · Computation speed: <b>major impact!</b>']]
+  ],
+  draw(ctx,si,st,T){
+    if(si===0){
+      M.qCard(ctx,this,st,T,L('Zweck (Stabilität in 3D) · Formel φ_neu = α·φ_ber + (1−α)·φ_alt · Wirkung auf Endlösung vs. Tempo!','Purpose (3D stability) · Formula φ_new = α·φ_calc + (1−α)·φ_old · Effect on final solution vs. speed!'));
+      M.panel(ctx,220,382,840,145,{stroke:C.violet,fill:'rgba(192,132,252,0.07)',r:12});
+      M.math(ctx,'φ_{new} = α · φ_{calc} + (1 − α) · φ_{old}',640,420,{size:26,col:C.gold,align:'center'});
+      M.text(ctx,L('Ändert α die Endlösung – oder nur den Weg dorthin?','Does α change the final solution – or only how fast we get there?'),640,478,{size:17,col:C.mut,align:'center'});
+      return;
+    }
+    /* Left: Animated convergence graph showing identical final solution φ*! */
+    const p1=si===1?prog(st,0,.6):1;
+    M.panel(ctx,70,114,620,470,{stroke:C.blue,lw:2,alpha:p1,title:L('Iterationsverlauf: Stabilität, Tempo & identische Endlösung','Iteration Behavior: Stability, Speed & Same Final Solution'),titleCol:C.blue});
+    const ox=136, oy=524, aw=445, ah=332;
+    M.axes(ctx,ox,oy,aw,ah,{col:C.mut,xLab:L('Iteration n','Iteration n'),yLab:'φ',prog:p1});
+
+    /* Target final solution dashed line */
+    const yStar=oy-182;
+    M.path(ctx,[[ox,yStar],[ox+aw,yStar]],{col:C.mint,lw:2.2,dash:[8,6],alpha:p1});
+    M.text(ctx,L('Endlösung φ* (unverändert!)','Final solution φ* (unchanged!)'),ox+aw,yStar-24,{size:13.5,col:C.mint,bold:true,align:'right',alpha:p1});
+
+    const animP=si===1?prog(st,0,1.2):1;
+    const N=28;
+    const oscPts=[], optPts=[], slowPts=[];
+    for(let k=0;k<=N;k++){
+      const u=k/N, xx=ox+u*aw;
+      /* Without relaxation (α = 1): overshooting oscillation */
+      const yOsc=yStar+78*Math.pow(-0.92,k)*Math.sin(k*1.35+0.4);
+      oscPts.push([xx,clamp(yOsc,oy-ah+96,oy-12)]);
+      /* Good under-relaxation (α = 0.4): fast smooth convergence to φ* */
+      const yOpt=yStar+150*Math.exp(-k*0.24)*Math.cos(k*0.25);
+      optPts.push([xx,clamp(yOpt,oy-ah+12,oy-12)]);
+      /* Very small α = 0.12: very slow but still same φ* */
+      const ySlow=yStar+150*Math.exp(-k*0.085);
+      slowPts.push([xx,clamp(ySlow,oy-ah+12,oy-12)]);
+    }
+    M.path(ctx,oscPts,{col:C.coral,lw:2.4,prog:animP,alpha:p1*.9});
+    M.path(ctx,slowPts,{col:C.gold,lw:2.6,prog:animP,alpha:si>=2?1:.45});
+    M.path(ctx,optPts,{col:C.mint,lw:3.4,glow:true,prog:animP,alpha:p1});
+    if(animP>.95){
+      const di=Math.floor((T*7)%N);
+      M.dot(ctx,optPts[di][0],optPts[di][1],5.5,C.mint,1,true);
+      M.dot(ctx,slowPts[di][0],slowPts[di][1],4.5,C.gold,si>=2?1:.45);
+    }
+
+    /* Legend */
+    M.badge(ctx,L('ohne Relaxation (α=1): schwingt','no relaxation (α=1): oscillates'),146,162,{col:C.coral,bg:C.coralG,border:C.coral,size:12,alpha:p1});
+    M.badge(ctx,L('gutes α (z.B. 0,4): stabil & schnell','good α (e.g. 0.4): stable & fast'),146,196,{col:C.mint,bg:C.mintG,border:C.mint,size:12,alpha:p1});
+    M.badge(ctx,L('kleines α (z.B. 0,1): langsam → gleiches φ*','small α (e.g. 0.1): slow → same φ*'),146,230,{col:C.gold,bg:C.goldG,border:C.gold,size:12,alpha:si>=2?1:.45});
+
+    /* Right: Formula + Variable table + Exam Takeaway */
+    const p2=si>=2?(si===2?prog(st,0,.6):1):.28;
+    M.panel(ctx,714,114,496,264,{stroke:si===2?C.gold:C.border,lw:si===2?2.6:1.6,glow:si===2,alpha:p2,title:L('Relaxationsformel (VO 3.1 · S. 43)','Relaxation Formula (Lecture 3.1 · p. 43)'),titleCol:C.gold});
+    M.panel(ctx,738,162,448,66,{stroke:C.gold,fill:C.goldG,lw:2,r:10,alpha:p2});
+    M.math(ctx,'φ_{new} = α·φ_{calc} + (1−α)·φ_{old}',962,182,{size:21,col:C.gold,align:'center',alpha:p2});
+    M.text(ctx,L('• φ_new  = aktualisierter Variablenwert\n• φ_calc = neu berechneter Gleichungswert\n• φ_old  = Wert aus voriger Iteration\n• α      = Relaxationsfaktor (0 < α ≤ 1)','• φ_new  = updated variable value\n• φ_calc = value from solving equations\n• φ_old  = value from previous iteration\n• α      = relaxation factor (0 < α ≤ 1)'),744,244,{size:14.8,col:C.ink,mono:true,lh:28,alpha:p2});
+
+    const p3=si===3?prog(st,0,.6):.28;
+    M.panel(ctx,714,396,496,188,{stroke:si===3?C.mint:C.border,fill:si===3?'rgba(110,231,183,0.1)':C.panel,lw:si===3?2.8:1.6,glow:si===3,alpha:p3,title:L('Wirkung auf das Lösungsverhalten','Effect on Solution Behavior'),titleCol:C.mint});
+    M.text(ctx,L('✓ Stabilisiert iterative 3D-Lösungen\n✓ Endlösung bleibt UNVERÄNDERT\n   („ultimately inert“)\n⚡ Großer Einfluss auf die\n   Rechengeschwindigkeit!','✓ Stabilizes iterative 3D solutions\n✓ Final solution is UNCHANGED\n   (“ultimately inert”)\n⚡ Significant influence on\n   computation speed!'),740,444,{size:15.5,col:C.ink,bold:true,lh:26,alpha:p3});
+  }
+});
+
+/* ==================== Q31 (NEU 2025): Simulated WSE 20 cm Too High / Low ==================== */
+CH.push({
+  n:31, f:false, n25:true,
+  t:['HEC-RAS: Wasserspiegel 20 cm zu hoch/tief','HEC-RAS: WSE 20 cm too high or low'],
+  r:['VO 2.2 · S. 20; VO 1.3 · S. 28 (Prüfung 16.12.2025)','Lecture 2.2 · p. 20; 1.3 · p. 28 (Exam 16.12.2025)'],
+  qde:'Du arbeitest mit einem 1D-Flussmodell (z. B. HEC-RAS). Nach dem Anlegen der Geometrie setzt du Rauheiten aus Tabellen eines Hydraulik-Handbuchs ein. Nach dem Rechenlauf für einen Abfluss liegen die berechneten Wasserspiegel 20 cm zu hoch (oder 20 cm zu tief) im Vergleich zu Messwerten. Was sind deine nächsten Schritte?',
+  qen:'Imagine that you work with a 1D river model (e.g. HEC-RAS) and after defining the geometry in the model, you insert roughness values taken from tables in a hydraulic handbook. After running the model for a given discharge, you discover that your simulated water surface elevations are 20 cm too high (or 20 cm too low) compared to measured values. What are your next steps?',
+  s:[
+    ['Frage 31: Du rechnest ein 1D-Modell wie HEC-RAS mit Tabellen-Rauheiten aus einem Handbuch. Nach dem Rechenlauf liegen die simulierten Wasserspiegel 20 cm zu hoch – oder 20 cm zu tief – gegenüber Messwerten. Was sind deine nächsten Schritte?',
+     'Question 31: You run a 1D model like HEC-RAS using roughness values from a hydraulic handbook. After running the model, simulated water levels are 20 cm too high – or 20 cm too low – compared to measurements. What are your next steps?','','q'],
+    ['Diagnose: Die Kalibrierung fehlt! Aber Schritt 1 – noch bevor du an der Rauheit drehst: Zuerst alle Eingaben und den Modellaufbau überprüfen! Stimmen Abfluss, Randbedingungen und Geometrie wirklich?',
+     'Diagnosis: calibration is missing! Yet step 1 – before tuning roughness – is to check inputs and model setup first: verify that the discharge, boundary conditions and geometry are actually correct.',
+     ['Kalibrierung fehlt! Schritt 1: erst Q, Randbedingungen & Geometrie prüfen','Calibration missing! Step 1: verify Q, BCs & geometry first']],
+    ['Schritt 2: Felddaten nutzen, um die Rauheit einzugrenzen – also Sohlmaterial bzw. d90 messen oder aus gemessenen Wasserständen und Geschwindigkeitsprofilen rückrechnen. Schritt 3: Rauheit iterativ kalibrieren und Änderungen dokumentieren. Ganz wichtig für die Richtung: Ist der Wasserspiegel zu hoch, ist der Widerstand zu groß – dann k_St erhöhen! Ist der Wasserspiegel zu tief, k_St verringern.',
+     'Step 2: use field information to constrain roughness – derive it from bed material like d90, or back-calculate from measured water levels and velocity profiles. Step 3: calibrate roughness iteratively and document changes. Crucial direction: if WSE is too high, resistance is too large – increase k_St; if too low, decrease k_St!',
+     ['WSP zu hoch → Widerstand zu groß → <b>k<sub>St</sub> erhöhen</b> (k<sub>St</sub> = 1/n)','WSE too high → resistance too large → <b>increase k<sub>St</sub></b> (k<sub>St</sub> = 1/n)']],
+    ['Schritt 4: Abflussabhängige Rauheit beachten – der Strickler-Wert hängt von der Wassertiefe ab, daher braucht man getrennte Rauheitssätze für Nieder-, Mittel- und Hochwasser. Schritt 5: Validieren! Nach guter Anpassung für einen Abfluss das Modell an weiteren gemessenen Ereignissen testen, um Overfitting auszuschließen.',
+     'Step 4: consider flow-dependent roughness – Strickler roughness depends on water depth, so you need separate sets for low, medium and high flows instead of one constant value. Step 5: validate! Test the calibrated setup against additional observed events to ensure the model is not merely overfitted.',
+     ['4. Getrennt für NW / MW / HW · 5. Validieren (kein Overfitting!)','4. Separate low / med / high flows · 5. Validate (avoid overfitting!)']]
+  ],
+  draw(ctx,si,st,T){
+    if(si===0){
+      M.qCard(ctx,this,st,T,L('Systematisch vorgehen: 1. Setup prüfen → 2. Felddaten → 3. k_St richtig herum anpassen → 4. NW/MW/HW → 5. Validieren!','Systematic workflow: 1. Check setup → 2. Field data → 3. Adjust k_St in right direction → 4. Flow-dependent → 5. Validate!'));
+      M.panel(ctx,220,404,840,122,{stroke:C.coral,fill:'rgba(255,107,107,0.08)',r:12});
+      M.text(ctx,L('Simulierter WSP  ≠  Gemessener WSP   (± 20 cm Abweichung!)','Simulated WSE  ≠  Measured WSE   (± 20 cm error!)'),640,432,{size:20,col:C.coral,bold:true,align:'center'});
+      M.text(ctx,L('Tabellenwerte aus dem Handbuch reichen nicht → Kalibrierungs-Workflow!','Handbook table values are only initial estimates → Calibration workflow!'),640,474,{size:16,col:C.ink,align:'center'});
+      return;
+    }
+    /* Top visual: Longitudinal WSE convergence as k_St is increased */
+    M.panel(ctx,70,112,1140,218,{stroke:C.blue,lw:2,title:L('Längsschnitt: Abweichung ±20 cm → Kalibrierung durch k_St-Anpassung','Longitudinal Profile: ±20 cm Error → Calibration via k_St Adjustment'),titleCol:C.blue});
+    const x0=130, x1=810, yb0=290, yb1=312;
+    M.path(ctx,[[x0,yb0],[x1,yb1]],{col:C.sand,lw:4});
+    /* Measured WSE (target, mint dashed) */
+    const yM0=220, yM1=242;
+    M.path(ctx,[[x0,yM0],[x1,yM1]],{col:C.mint,lw:3,dash:[10,6]});
+    /* Simulated WSE animating from +20 cm too high down onto measured WSE during step 2+ */
+    const settle=si>=2?clamp((si===2?((T*0.42)%1.3):1),0,1):0;
+    const errPx=44*(1-ease(settle));
+    const yS0=yM0-errPx, yS1=yM1-errPx;
+    ctx.save();ctx.fillStyle=C.blue;ctx.globalAlpha=.17;
+    ctx.beginPath();ctx.moveTo(x0,yb0);ctx.lineTo(x0,yS0);ctx.lineTo(x1,yS1);ctx.lineTo(x1,yb1);ctx.closePath();ctx.fill();ctx.restore();
+    M.path(ctx,[[x0,yS0],[x1,yS1]],{col:errPx>6?C.coral:C.blue,lw:3.4,glow:true});
+    /* Measurement dots */
+    for(let k=1;k<=5;k++){
+      const u=k/6;
+      M.dot(ctx,lerp(x0,x1,u),lerp(yM0,yM1,u),5.5,C.mint,1,true);
+    }
+    if(errPx>8){
+      M.arrow(ctx,470,lerp(yM0,yM1,.5)-2,470,lerp(yS0,yS1,.5)+2,{col:C.coral,lw:2.5,head:8,both:true});
+      M.text(ctx,'+20 cm',486,(lerp(yM0,yM1,.5)+lerp(yS0,yS1,.5))/2-8,{size:15,col:C.coral,bold:true});
+    }
+    M.text(ctx,L('Gemessener WSP (Ziel)','Measured WSE (target)'),146,246,{size:13.5,col:C.mint,bold:true});
+    M.text(ctx,L('Simulierter WSP','Simulated WSE'),146,yS0-22,{size:13.5,col:errPx>6?C.coral:C.blue,bold:true});
+
+    /* Right side box inside top panel: Direction rule */
+    M.panel(ctx,846,158,340,152,{stroke:si===2?C.gold:C.border,fill:si===2?C.goldG:'rgba(12,18,28,0.88)',lw:2,r:10,glow:si===2});
+    M.text(ctx,L('Richtungs-Merkregel (k_St = 1/n)','Direction Rule (k_St = 1/n)'),1016,170,{size:15,col:C.gold,bold:true,align:'center'});
+    M.text(ctx,L('WSP zu HOCH (+20 cm)\n→ Rauheit/Widerstand zu groß\n→ k_St ERHÖHEN (glatter)\n\nWSP zu TIEF (−20 cm) → k_St SENKEN','WSE too HIGH (+20 cm)\n→ resistance too large\n→ INCREASE k_St (smoother)\n\nWSE too LOW (−20 cm) → DECREASE k_St'),864,202,{size:13.5,col:C.ink,bold:true,lh:19.5});
+
+    /* Bottom 5 numbered steps */
+    const steps=[
+      {n:'1', t:L('Setup prüfen','Check setup'), d:L('Erst Q, Randbedingungen & Geometrie kontrollieren – vor Rauheits-Tuning!','Verify Q, boundary conditions & geometry first – before tuning!'), col:C.coral, req:1},
+      {n:'2', t:L('Felddaten','Field info'), d:L('Sohlmaterial (d90) messen oder aus WSP & v-Profilen rückrechnen.','Derive from bed material (d90) or back-calculate from WSE & v.'), col:C.blue, req:2},
+      {n:'3', t:L('k_St iterieren','Calibrate k_St'), d:L('Iterativ anpassen & dokumentieren (WSP zu hoch → k_St rauf).','Adjust iteratively & document (WSE too high → increase k_St).'), col:C.gold, req:2},
+      {n:'4', t:L('NW / MW / HW','Flow-dependent'), d:L('k_St ist tiefenabhängig → eigene Sätze für NW, MW, HW!','Strickler is depth-dependent → separate low / med / high sets!'), col:C.violet, req:3},
+      {n:'5', t:L('Validieren','Validate'), d:L('An weiteren Ereignissen prüfen → Overfitting ausschließen!','Test against additional observed events → prevent overfitting!'), col:C.mint, req:3}
+    ];
+    steps.forEach((s,i)=>{
+      const on=si>=s.req, act=si===s.req;
+      const a=on?(act?prog(st,(i%2)*.18,.45):1):.24;
+      const x=70+i*231, y=350, w=216, h=232;
+      M.panel(ctx,x,y,w,h,{stroke:on?s.col:C.border,fill:act?'rgba(18,28,44,0.96)':C.panel,lw:act?2.5:1.5,glow:act,r:11,alpha:a});
+      M.badge(ctx,s.n+'. '+s.t,x+w/2,y+16,{col:s.col,bg:'rgba(255,255,255,0.06)',border:s.col,size:13,align:'center',alpha:a});
+      M.text(ctx,s.d,x+16,y+64,{size:14,col:C.ink,maxW:w-32,lh:22,alpha:a});
+    });
+  }
+});
+
+/* ==================== Q32 (NEU 2025): Hiding-Exposure Coefficient ==================== */
+CH.push({
+  n:32, f:false, n25:true,
+  t:['Hiding-Exposure-Koeffizient (Sediment)','Hiding-exposure coefficient (sediment)'],
+  r:['VO 4.1 · S. 15 (Prüfung 16.12.2025)','Lecture 4.1 · p. 15 (Exam 16.12.2025)'],
+  qde:'Bei der Modellierung von ungleichförmigem Sedimenttransport ist ein Hiding-Exposure-Koeffizient wichtig. Wozu dient der Koeffizient, und welcher physikalische Prozess wird damit erfasst?',
+  qen:'When modelling non-uniform sediment transport, it is important to include a hiding-exposure coefficient. What is the purpose of the coefficient, and which physical process is addressed?',
+  s:[
+    ['Frage 32: Bei der Modellierung von ungleichförmigem Sedimenttransport ist ein Hiding-Exposure-Koeffizient wichtig. Wozu dient dieser Koeffizient, und welcher physikalische Prozess wird damit erfasst?',
+     'Question 32: When modelling non-uniform sediment transport, it is important to include a hiding-exposure coefficient. What is the purpose of the coefficient, and which physical process is addressed?','','q'],
+    ['Zweck des Koeffizienten: Er berücksichtigt die Wechselwirkung zwischen verschiedenen Korngrößen an der Flusssohle. Dazu modifiziert er die kritische Schubspannung τ_c für den Bewegungsbeginn jeder einzelnen Korngrößenfraktion – denn in einer Mischsohle verhalten sich Körner anders als bei gleichförmigem Einkorn-Sediment.',
+     'Purpose of the coefficient: it accounts for the interaction between different grain sizes on the riverbed. It modifies the critical shear stress condition τ_c for the onset of motion of each individual grain size fraction – because grains in a mixed bed behave differently than in uniform sediment.',
+     ['Zweck: Wechselwirkung versch. Korngrößen → modifiziert τ<sub>c</sub> je Fraktion','Purpose: grain-size interaction → modifies τ<sub>c</sub> per fraction']],
+    ['Erster physikalischer Teilprozess – der Hiding-Effekt, also das Verstecken: Feine Körner liegen oft zwischen größeren Steinen verborgen und sind vor der Strömung geschützt. Deshalb brauchen feinere Partikel eine HÖHERE effektive Schubspannung, um in Bewegung zu geraten.',
+     'First physical mechanism – the hiding effect: fine grains are often hidden between larger particles and sheltered from the flow. Therefore, finer particles require a HIGHER effective shear stress to start moving.',
+     ['Hiding (Feinkorn): zwischen Grobkorn geschützt → <b>τ<sub>c,eff</sub> höher</b>','Hiding (fine grains): sheltered by coarse grains → <b>higher τ<sub>c,eff</sub></b>']],
+    ['Zweiter Teilprozess – der Exposure-Effekt, also die Exposition: Grobe Körner ragen weiter aus der Sohle in die Strömung hinein und erfahren stärkere hydrodynamische Kräfte. Dadurch setzen sich gröbere Partikel schon bei einer GERINGEREN effektiven Schubspannung in Bewegung, als es die Einkorn-Theorie vorhersagen würde.',
+     'Second mechanism – the exposure effect: coarse grains protrude further into the flow and experience higher hydrodynamic forces. Consequently, coarser particles may start moving at a LOWER effective shear stress than predicted by uniform-sediment theory.',
+     ['Exposure (Grobkorn): ragt in Strömung → <b>τ<sub>c,eff</sub> niedriger</b>','Exposure (coarse grains): exposed to flow → <b>lower τ<sub>c,eff</sub></b>']]
+  ],
+  draw(ctx,si,st,T){
+    if(si===0){
+      M.qCard(ctx,this,st,T,L('Mischsohle statt Einkorn: Wie beeinflussen große und kleine Steine gegenseitig ihren Bewegungsbeginn?','Mixed bed vs. uniform bed: How do large and small grains alter each other’s onset of motion?'));
+      M.panel(ctx,200,382,880,145,{stroke:C.sand,fill:'rgba(212,163,115,0.08)',r:12});
+      M.text(ctx,L('Hiding (Verstecken)  ↔  Exposure (Exposition)','Hiding (Sheltering)  ↔  Exposure (Protrusion)'),640,420,{size:23,col:C.gold,bold:true,align:'center'});
+      M.text(ctx,L('Modifiziert die kritische Schubspannung τ_c jeder Kornfraktion!','Modifies the critical shear stress τ_c of each grain size fraction!'),640,468,{size:17,col:C.ink,align:'center'});
+      return;
+    }
+    /* Top visual: Animated mixed-size riverbed with streamlines, drag forces & sheltered pockets */
+    M.panel(ctx,70,112,1140,262,{stroke:C.blue,lw:2,title:L('Mischsohle im Längsschnitt: Wechselwirkung von Fein- und Grobkorn','Mixed-Size Riverbed Cross-Section: Fine vs. Coarse Grain Interaction'),titleCol:C.blue});
+    const x0=100, x1=1180, yBed=338, yTop=160;
+    /* Water body */
+    ctx.save();ctx.fillStyle=C.blue;ctx.globalAlpha=.13;ctx.fillRect(x0,yTop,x1-x0,yBed-yTop);ctx.restore();
+    /* Sub-bed base */
+    ctx.save();ctx.fillStyle=C.sand;ctx.globalAlpha=.2;ctx.fillRect(x0,yBed,x1-x0,24);ctx.restore();
+    M.path(ctx,[[x0,yBed],[x1,yBed]],{col:C.sand,lw:3});
+
+    /* Animated water streamlines curving over coarse boulders */
+    for(let row=0;row<4;row++){
+      const baseY=186+row*30, pts=[];
+      for(let k=0;k<=80;k++){
+        const u=k/80, xx=lerp(x0+10,x1-10,u);
+        const bump=Math.exp(-Math.pow((xx-330)/65,2))+Math.exp(-Math.pow((xx-640)/68,2))+Math.exp(-Math.pow((xx-940)/65,2));
+        const lift=bump*(row>=2?26:12);
+        pts.push([xx,baseY-lift+Math.sin(u*14-T*4+row)*2.5]);
+      }
+      M.path(ctx,pts,{col:C.blue,lw:2,alpha:.55});
+      /* Moving water tracer dot */
+      const idx=Math.floor(((T*26+row*19)%78));
+      M.dot(ctx,pts[idx][0],pts[idx][1],3.5,C.blue,.9);
+    }
+
+    /* Coarse exposed boulders */
+    const boulders=[[330,310,46],[640,308,48],[940,310,46]];
+    boulders.forEach(([bx,by,br])=>{
+      ctx.save();
+      ctx.fillStyle=si===3?'rgba(244,208,111,0.34)':'rgba(212,163,115,0.28)';
+      ctx.strokeStyle=si===3?C.gold:C.sand;ctx.lineWidth=si===3?3.2:2.2;
+      if(si===3){ctx.shadowColor=C.gold;ctx.shadowBlur=14}
+      ctx.beginPath();ctx.ellipse(bx,by,br*1.12,br*.82,0,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.restore();
+      /* Hydrodynamic drag force arrow hitting exposed top */
+      if(si===1||si===3){
+        const pulse=si===3?(1+.18*Math.sin(T*4)):1;
+        M.arrow(ctx,bx-92,by-26,bx-46+8*pulse,by-26,{col:C.coral,lw:3.4,head:11,glow:si===3});
+      }
+    });
+    if(si===1||si===3){
+      M.badge(ctx,L('EXPOSURE: ragt heraus → hohe Strömungskraft!','EXPOSURE: protrudes → high hydrodynamic force!'),640,168,{col:C.gold,bg:C.goldG,border:C.gold,size:13,align:'center'});
+    }
+
+    /* Fine sheltered grains tucked in pockets between boulders */
+    const fines=[[455,326,11],[482,329,9],[508,327,10],[532,330,8],[762,326,11],[788,329,9],[814,327,10],[838,330,8],[185,328,10],[212,330,9],[1065,328,10],[1092,330,9]];
+    fines.forEach(([fx,fy,fr])=>{
+      ctx.save();
+      ctx.fillStyle=si===2?'rgba(192,132,252,0.42)':'rgba(88,196,221,0.32)';
+      ctx.strokeStyle=si===2?C.violet:C.blue;ctx.lineWidth=si===2?2.6:1.6;
+      ctx.beginPath();ctx.arc(fx,fy,fr,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.restore();
+    });
+    if(si===1||si===2){
+      /* Protective shelter arcs above fine pockets */
+      [494,800].forEach(px=>{
+        ctx.save();ctx.strokeStyle=C.violet;ctx.lineWidth=2.4;ctx.setLineDash([5,4]);
+        ctx.beginPath();ctx.arc(px,336,56,Math.PI*1.1,Math.PI*1.9);ctx.stroke();ctx.restore();
+      });
+      M.badge(ctx,L('HIDING: geschützt zwischen Grobkorn','HIDING: sheltered between coarse grains'),494,254,{col:C.violet,bg:C.violetG,border:C.violet,size:12.5,align:'center'});
+    }
+
+    /* Bottom cards: Hiding vs Exposure */
+    const p2=si>=2?(si===2?prog(st,0,.55):1):.3;
+    M.panel(ctx,70,392,555,192,{stroke:si===2?C.violet:C.border,fill:si===2?'rgba(192,132,252,0.1)':C.panel,lw:si===2?2.8:1.6,glow:si===2,alpha:p2,title:L('Hiding-Effekt (Feinkorn)','Hiding Effect (Fine Grains)'),titleCol:C.violet});
+    M.text(ctx,L('• Feine Körner verstecken sich in Lücken zwischen Grobkorn\n• Von der Hauptströmung abgeschirmt\n• Brauchen HÖHERE effektive Schubspannung τ_c für\n  Bewegungsbeginn als nach Einkorn-Theorie!','• Fine grains sit hidden between larger particles\n• Sheltered from the main flow forces\n• Require a HIGHER effective shear stress τ_c to start\n  moving than predicted by uniform-sediment theory!'),92,438,{size:15,col:C.ink,lh:27,alpha:p2});
+    M.badge(ctx,L('Feinkorn: τ_c,eff  ↑  (schwerer mobil)','Fine grains: τ_c,eff  ↑  (harder to move)'),347,544,{col:C.violet,bg:C.violetG,border:C.violet,size:13.5,align:'center',alpha:p2});
+
+    const p3=si===3?prog(st,0,.55):.3;
+    M.panel(ctx,655,392,555,192,{stroke:si===3?C.gold:C.border,fill:si===3?'rgba(244,208,111,0.1)':C.panel,lw:si===3?2.8:1.6,glow:si===3,alpha:p3,title:L('Exposure-Effekt (Grobkorn)','Exposure Effect (Coarse Grains)'),titleCol:C.gold});
+    M.text(ctx,L('• Grobe Körner ragen stärker aus dem Bett in die Strömung\n• Erfahren größere hydrodynamische Angriffskräfte\n• Bewegen sich schon bei GERINGERER effektiver\n  Schubspannung τ_c als nach Einkorn-Theorie!','• Coarse grains protrude further into the flow\n• Experience stronger hydrodynamic drag & lift forces\n• Start moving at a LOWER effective shear stress τ_c\n  than predicted by uniform-sediment theory!'),677,438,{size:15,col:C.ink,lh:27,alpha:p3});
+    M.badge(ctx,L('Grobkorn: τ_c,eff  ↓  (leichter mobil)','Coarse grains: τ_c,eff  ↓  (easier to move)'),932,544,{col:C.gold,bg:C.goldG,border:C.gold,size:13.5,align:'center',alpha:p3});
+  }
+});
+
+/* ==================== Q33 (NEU 2025): Minimum Boundary Conditions in HEC-RAS ==================== */
+CH.push({
+  n:33, f:false, n25:true,
+  t:['Mindest-Randbedingungen in HEC-RAS','Minimum boundary conditions in HEC-RAS'],
+  r:['VO 1.3 · S. 28 (Prüfung 16.12.2025)','Lecture 1.3 · p. 28 (Exam 16.12.2025)'],
+  qde:'Welche Randbedingungen (oberstrom/unterstrom) sind mindestens nötig, um mit dem 1D-Modell HEC-RAS eine instationäre bzw. stationäre hydrodynamische Simulation durchzuführen?',
+  qen:'Which boundary conditions (upstream/downstream) are the minimum requirement to perform an unsteady/steady hydrodynamic simulation with the 1D model HEC-RAS?',
+  s:[
+    ['Frage 33: Welche Randbedingungen – oberstrom und unterstrom – sind mindestens nötig, um mit dem 1D-Modell HEC-RAS eine instationäre beziehungsweise stationäre hydrodynamische Simulation durchzuführen?',
+     'Question 33: Which boundary conditions – upstream and downstream – are the minimum requirement to perform an unsteady or steady hydrodynamic simulation with the 1D model HEC-RAS?','','q'],
+    ['Zuerst der allgemeine Datenbedarf für 1D-Modelle: Querprofile in regelmäßigen Abständen, Rauheiten aus Korngrößen, Ufer und Vegetation, der Abfluss am oberen Modellrand, Wasserspiegel, Schlüsselkurve oder Energiegefälle am unteren Rand sowie Bauwerke und Einbauten.',
+     'First, general data requirements for 1D models: cross-sections at regular intervals, roughness from grain sizes, banks and vegetation, discharge at the upstream model boundary, water surface elevation, rating curve or energy slope downstream, plus hydraulic structures and fixtures.',
+     ['1D-Datenbedarf: Querprofile · Rauheit · Q oben · WSP/I_E unten · Bauwerke','1D data: cross-sections · roughness · Q upstream · WSE/I_E downstream · structures']],
+    ['Und konkret die Mindest-Randbedingungen für die Saint-Venant-Gleichungen: Oberstrom der Abfluss – bei stationärer Simulation ein konstanter Abflusswert Q, bei instationärer Simulation eine Abflussganglinie Q(t). Unterstrom ein Wasserstand – oder eine gleichwertige hydraulische Bedingung wie Energiegefälle, Schlüsselkurve oder Normalabflusstiefe, wobei Normal Depth nur stationär gilt!',
+     'Specifically, the minimum boundary conditions for the Saint-Venant equations: upstream, discharge – a constant value Q for steady flow, or a discharge hydrograph Q(t) for unsteady flow. Downstream, water level – or an equivalent hydraulic condition such as energy slope, rating curve, or normal depth for steady flow only!',
+     ['Oben: Q (stat.) / Q(t) (instat.) · Unten: WSP / I_E / Schlüsselkurve / Normal Depth (nur stat.)','Up: Q (steady) / Q(t) (unsteady) · Down: WSE / I_E / rating curve / normal depth (steady only)']]
+  ],
+  draw(ctx,si,st,T){
+    if(si===0){
+      M.qCard(ctx,this,st,T,L('Klar trennen: Oberstrom (stationär vs. instationär) & Unterstrom (inkl. Einschränkung bei Normal Depth)!','Separate clearly: Upstream (steady vs. unsteady) & Downstream (including Normal Depth restriction)!'));
+      M.panel(ctx,190,382,900,136,{stroke:C.blue,fill:C.blueG,r:12});
+      M.text(ctx,L('Oberstrom (Upstream): ?          ─── 1D HEC-RAS ───▶          Unterstrom (Downstream): ?','Upstream boundary: ?          ─── 1D HEC-RAS ───▶          Downstream boundary: ?'),640,438,{size:19,col:C.ink,bold:true,align:'center'});
+      return;
+    }
+    /* Top visual: 1D HEC-RAS reach comparing steady vs unsteady BCs */
+    const toggle=Math.floor((T*0.45)%2);
+    M.panel(ctx,70,112,1140,224,{stroke:C.blue,lw:2,title:L('1D HEC-RAS Mindest-Randbedingungen (Saint-Venant)','1D HEC-RAS Minimum Boundary Conditions (Saint-Venant)'),titleCol:C.blue});
+    const x0=365, x1=865, yb0=286, yb1=310;
+    M.path(ctx,[[x0,yb0],[x1,yb1]],{col:C.sand,lw:4});
+    const wPts=[];
+    for(let k=0;k<=50;k++){
+      const u=k/50, xx=lerp(x0,x1,u);
+      const wave=toggle===1?16*Math.exp(-Math.pow((u-((T*0.4)%1))/.16,2)):0;
+      wPts.push([xx,lerp(222,246,u)-wave]);
+    }
+    ctx.save();ctx.fillStyle=C.blue;ctx.globalAlpha=.2;
+    ctx.beginPath();ctx.moveTo(x0,yb0);wPts.forEach(p=>ctx.lineTo(p[0],p[1]));ctx.lineTo(x1,yb1);ctx.closePath();ctx.fill();ctx.restore();
+    M.path(ctx,wPts,{col:C.blue,lw:3.2});
+    for(let k=0;k<=7;k++){const xx=lerp(x0,x1,k/7);M.path(ctx,[[xx,198],[xx,310]],{col:C.dim,lw:1.2,dash:[4,4]})}
+    M.text(ctx,toggle===0?L('Modus: STATIONÄR (Q = const)','Mode: STEADY (Q = const)'):L('Modus: INSTATIONÄR (Welle Q(t))','Mode: UNSTEADY (wave Q(t))'),615,170,{size:14.5,col:toggle===0?C.gold:C.violet,bold:true,align:'center'});
+
+    /* Upstream Box */
+    M.panel(ctx,92,164,252,152,{stroke:si===2?C.gold:C.blue,fill:si===2?C.goldG:C.blueG,lw:2.2,r:10,glow:si===2});
+    M.text(ctx,L('OBERSTROM (Upstream)','UPSTREAM BC'),218,176,{size:14.5,col:C.gold,bold:true,align:'center'});
+    M.text(ctx,L('• Stationär: Q = const\n• Instationär: Q(t) Ganglinie','• Steady: Q = const\n• Unsteady: hydrograph Q(t)'),108,208,{size:13.8,col:C.ink,bold:true,lh:22});
+    /* Mini graph of Q or Q(t) */
+    if(toggle===0){M.path(ctx,[[120,288],[316,288]],{col:C.gold,lw:3});M.text(ctx,'Q = const',218,266,{size:13,col:C.gold,bold:true,align:'center'})}
+    else{const hp=[];for(let k=0;k<=26;k++){const u=k/26;hp.push([120+u*196,302-40*Math.exp(-Math.pow((u-.45)/.2,2))])}M.path(ctx,hp,{col:C.violet,lw:3});M.text(ctx,'Q(t)',285,264,{size:13,col:C.violet,bold:true})}
+
+    /* Downstream Box */
+    M.panel(ctx,886,164,302,152,{stroke:si===2?C.mint:C.blue,fill:si===2?C.mintG:C.blueG,lw:2.2,r:10,glow:si===2});
+    M.text(ctx,L('UNTERSTROM (Downstream)','DOWNSTREAM BC'),1037,176,{size:14.5,col:C.mint,bold:true,align:'center'});
+    M.text(ctx,L('Wasserstand (WSP) oder äquivalent:\n• Energiegefälle I_E\n• Schlüsselkurve (Rating Curve)\n• Normal Depth (nur stationär!)','Water level (WSE) or equivalent:\n• Energy slope I_E\n• Rating curve (Q–h)\n• Normal depth (steady only!)'),902,208,{size:13.8,col:C.ink,bold:true,lh:23});
+
+    /* Bottom: Left General 1D data requirements, Right Saint-Venant minimum BCs */
+    const p1=si===1?prog(st,0,.6):1;
+    M.panel(ctx,70,356,545,228,{stroke:si===1?C.blue:C.border,lw:si===1?2.5:1.6,glow:si===1,alpha:p1,title:L('Allgemeiner Datenbedarf (1D-Modelle)','General Data Requirements (1D Models)'),titleCol:C.blue});
+    M.text(ctx,L('1. Querprofile in regelmäßigem Abstand\n2. Rauheiten (Korngrößen, Ufer, Vegetation)\n3. Abfluss am oberen Modellrand\n4. Wasserspiegel, Schlüsselkurve oder\n    Energiegefälle am unteren Rand\n5. Wasserbauwerke, Einbauten etc.','1. Cross-sections at regular distance\n2. Roughness (grain sizes, riparian, vegetation)\n3. Discharge at the upstream model boundary\n4. Water surface elevation, rating curve or\n    energy slope at downstream boundary\n5. Hydraulic structures, fixtures etc.'),94,404,{size:15,col:C.ink,lh:27,alpha:p1});
+
+    const p2=si===2?prog(st,0,.6):.3;
+    M.panel(ctx,640,356,570,228,{stroke:si===2?C.gold:C.border,fill:si===2?'rgba(244,208,111,0.08)':C.panel,lw:si===2?2.6:1.6,glow:si===2,alpha:p2,title:L('Mindest-RB für Saint-Venant (Kernantwort)','Minimum BCs for Saint-Venant (Core Answer)'),titleCol:C.gold});
+    M.text(ctx,L('▶ Oberstrom (Upstream): Abfluss\n   • Stationär: konstanter Abflusswert Q\n   • Instationär: Abflussganglinie Q(t)\n\n▶ Unterstrom (Downstream): Wasserstand\n   • oder Energiegefälle / Schlüsselkurve\n   • oder Normal Depth (NUR stationär!)','▶ Upstream: Discharge\n   • Steady: constant discharge value Q\n   • Unsteady: discharge hydrograph Q(t)\n\n▶ Downstream: Water level (WSE)\n   • or energy slope / rating curve\n   • or normal depth (steady flow ONLY!)'),664,402,{size:15,col:C.ink,bold:true,lh:24,alpha:p2});
+  }
+});
+
+/* ==================== Q34 (NEU 2025): Determination of HEC-RAS Boundary Conditions ==================== */
+CH.push({
+  n:34, f:false, n25:true,
+  t:['Bestimmung von Randbedingungen in HEC-RAS','Determining boundary conditions in HEC-RAS'],
+  r:['VO 1.3 · S. 28 (Prüfung 16.12.2025)','Lecture 1.3 · p. 28 (Exam 16.12.2025)'],
+  qde:'Nenne mindestens 3 Möglichkeiten, die Randbedingungen in HEC-RAS zu bestimmen.',
+  qen:'List at least 3 possibilities of the determination of the boundary conditions in HEC-RAS.',
+  s:[
+    ['Frage 34 – die letzte der 8 neuen Fragen aus der Prüfung 2025! Nenne mindestens drei Möglichkeiten, die Randbedingungen in HEC-RAS zu bestimmen.',
+     'Question 34 – the last of the 8 new questions from the 2025 exam! List at least three possibilities for determining boundary conditions in HEC-RAS.','','q'],
+    ['Möglichkeit 1: Direkte Feldmessungen – also Messung des Abflusses etwa über Pegelstation oder ADCP am oberen Rand und Messung des Wasserspiegels am unteren Rand. Möglichkeit 2: Schlüsselkurven, also empirische Q-h-Beziehungen bestehender Pegelstationen zur Definition der Modellränder.',
+     'Possibility 1: direct field measurements – measuring discharge via gauging station or ADCP at the upstream boundary, and water surface elevation at the downstream boundary. Possibility 2: rating curves – empirical stage-discharge Q-h relationships from gauging stations.',
+     ['1. Direkte Feldmessungen (Pegel/ADCP) · 2. Schlüsselkurven (Q–h)','1. Direct field measurements (gauge/ADCP) · 2. Rating curves (Q–h)']],
+    ['Möglichkeit 3: Normalabfluss-Annahme – Bestimmung des unteren Wasserspiegels aus dem Energiegefälle, oft angenähert durch das Sohlgefälle; gilt nur für stationären Abfluss! Möglichkeit 4: Historisch beobachtete Wasserstände – also Hochwassermarken, Hochwasserdokumentationen oder historische Aufzeichnungen.',
+     'Possibility 3: normal depth assumption – determining the downstream water level from the energy slope, often approximated by the bed slope, for steady state only! Possibility 4: historically observed water levels – high-water marks, flood documentation, or historical records.',
+     ['3. Normalabfluss (I_E ≈ I_S, nur stat.) · 4. Historische Hochwassermarken','3. Normal depth (I_E ≈ I_S, steady only) · 4. Historical high-water marks']],
+    ['Möglichkeit 5: Ergebnisse eines hydrologischen Modells – Abflussganglinien Q(t) aus Niederschlag-Abfluss-Modellen als obere Randbedingung. Gefragt sind mindestens drei, mit allen fünf bist du absolut auf der sicheren Seite. Damit hast du alle 34 Prüfungsfragen inklusive der gesamten Altprüfung vom 16. Dezember 2025 gemeistert!',
+     'Possibility 5: hydrological model output – discharge hydrographs Q(t) derived from rainfall-runoff models used as upstream boundary conditions. At least three are asked; knowing all five guarantees full marks. That completes all 34 exam questions including the full 16 December 2025 exam!',
+     ['5. Hydrologisches N-A-Modell → Q(t) oben · Alle 34 Fragen geschafft!','5. Hydrological rainfall-runoff model → Q(t) upstream · All 34 done!']]
+  ],
+  draw(ctx,si,st,T){
+    if(si===0){
+      M.qCard(ctx,this,st,T,L('Gefragt sind mindestens 3 Möglichkeiten – am besten alle 5 kennen (oben & unten abgedeckt)!','At least 3 possibilities are asked – best to know all 5 (covering upstream & downstream)!'));
+      for(let i=0;i<5;i++){
+        const a=.4+.18*Math.sin(T*2.4+i);
+        M.panel(ctx,96+i*220,390,202,112,{stroke:C.violet,alpha:a,r:10});
+        M.text(ctx,(i+1)+'. ?',197+i*220,432,{size:24,col:C.violet,bold:true,align:'center',alpha:a+.2});
+      }
+      return;
+    }
+    const items=[
+      {n:'1', t:L('Direkte Feldmessungen','Direct Field Measurements'), sub:L('• Oben: Abfluss Q (Pegel, ADCP)\n• Unten: Wasserspiegel-Messung','• Upstream: discharge Q (gauge, ADCP)\n• Downstream: WSE measurement'), col:C.blue, req:1, x:70, y:114, w:555, h:220},
+      {n:'2', t:L('Schlüsselkurven (Rating Curves)','Rating Curves (Stage–Discharge)'), sub:L('• Empirische Q–h-Beziehungen\n• Von bestehenden Pegelstationen','• Empirical Q–h relationships\n• From existing gauging stations'), col:C.mint, req:1, x:655, y:114, w:555, h:220},
+      {n:'3', t:L('Normalabfluss-Annahme','Normal Depth Assumption'), sub:L('• Unten: WSP aus Energiegefälle\n  (oft angenähert: I_E ≈ I_S)\n• NUR für stationären Abfluss!','• Downstream WSE from energy slope\n  (often approx. by bed slope)\n• ONLY for steady state!'), col:C.gold, req:2, x:70, y:356, w:364, h:228},
+      {n:'4', t:L('Historische Wasserstände','Historically Observed WSE'), sub:L('• Hochwassermarken\n  („stumme Zeugen“)\n• Hochwasserdokumentation &\n  historische Aufzeichnungen','• High-water marks\n• Flood documentation\n• Historical records'), col:C.coral, req:2, x:458, y:356, w:364, h:228},
+      {n:'5', t:L('Hydrologisches Modell','Hydrological Model Output'), sub:L('• Niederschlag-Abfluss-Modelle\n• Liefern Ganglinien Q(t) als\n  obere Randbedingung','• Rainfall-runoff models\n• Provide hydrographs Q(t) as\n  upstream boundary condition'), col:C.violet, req:3, x:846, y:356, w:364, h:228}
+    ];
+    items.forEach((it,i)=>{
+      const on=si>=it.req, act=si===it.req;
+      const a=on?(act?prog(st,(i%2)*.18,.45):1):.22;
+      M.panel(ctx,it.x,it.y,it.w,it.h,{stroke:on?it.col:C.border,fill:act?'rgba(18,28,44,0.96)':C.panel,lw:act?2.6:1.6,glow:act,alpha:a,title:it.n+'. '+it.t,titleCol:it.col,titleSize:16.5});
+
+      /* Bespoke mini vector graphic in each card */
+      if(i===0){
+        /* Gauge + ADCP river profile */
+        const gx=it.x+370, gy=it.y+58;
+        M.panel(ctx,gx,gy,162,136,{stroke:C.border,fill:'rgba(9,14,22,0.85)',lw:1.2,r:8,alpha:a});
+        M.path(ctx,[[gx+12,gy+54],[gx+150,gy+54]],{col:C.blue,lw:2.8,alpha:a});
+        M.path(ctx,[[gx+12,gy+112],[gx+50,gy+118],[gx+115,gy+114],[gx+150,gy+104]],{col:C.sand,lw:3,alpha:a});
+        const bx=gx+42+((T*24)%76);
+        M.panel(ctx,bx-16,gy+44,32,12,{stroke:C.gold,fill:C.gold,lw:1,r:4,alpha:a});
+        M.path(ctx,[[bx,gy+56],[bx-16,gy+110]],{col:C.gold,lw:1.4,dash:[3,3],alpha:a});
+        M.path(ctx,[[bx,gy+56],[bx+16,gy+110]],{col:C.gold,lw:1.4,dash:[3,3],alpha:a});
+        M.text(ctx,'ADCP / Pegel',gx+81,gy+14,{size:12.5,col:C.blue,bold:true,align:'center',alpha:a});
+        M.text(ctx,it.sub,it.x+22,it.y+72,{size:15.5,col:C.ink,lh:28,alpha:a});
+      }else if(i===1){
+        /* Empirical Q-h rating curve */
+        const gx=it.x+370, gy=it.y+58;
+        M.panel(ctx,gx,gy,162,136,{stroke:C.border,fill:'rgba(9,14,22,0.85)',lw:1.2,r:8,alpha:a});
+        M.axes(ctx,gx+26,gy+114,116,86,{col:C.mut,xLab:'Q',yLab:'h',prog:a});
+        const rc=[];for(let k=0;k<=20;k++){const u=k/20;rc.push([gx+26+u*108,gy+114-Math.pow(u,.62)*76])}
+        M.path(ctx,rc,{col:C.mint,lw:2.8,alpha:a});
+        for(let k=3;k<=18;k+=4)M.dot(ctx,rc[k][0],rc[k][1],3.2,C.gold,a);
+        M.text(ctx,it.sub,it.x+22,it.y+72,{size:15.5,col:C.ink,lh:28,alpha:a});
+      }else if(i===2){
+        /* Parallel I_E = I_S lines */
+        M.path(ctx,[[it.x+36,it.y+172],[it.x+328,it.y+198]],{col:C.gold,lw:2.6,dash:[7,4],alpha:a});
+        M.path(ctx,[[it.x+36,it.y+194],[it.x+328,it.y+220]],{col:C.sand,lw:3,alpha:a});
+        M.text(ctx,'I_E ≈ I_S',it.x+182,it.y+154,{size:14,col:C.gold,bold:true,align:'center',alpha:a});
+        M.text(ctx,it.sub,it.x+22,it.y+58,{size:14.2,col:C.ink,lh:24,alpha:a});
+      }else if(i===3){
+        /* Historical flood mark post */
+        M.panel(ctx,it.x+270,it.y+66,62,136,{stroke:C.border,fill:'rgba(255,107,107,0.08)',lw:1.4,r:6,alpha:a});
+        M.path(ctx,[[it.x+274,it.y+104],[it.x+328,it.y+104]],{col:C.coral,lw:3,alpha:a});
+        M.text(ctx,'HW',it.x+301,it.y+82,{size:13,col:C.coral,bold:true,align:'center',alpha:a});
+        M.path(ctx,[[it.x+274,it.y+146],[it.x+328,it.y+146]],{col:C.gold,lw:2.2,alpha:a});
+        M.text(ctx,'MW',it.x+301,it.y+125,{size:12,col:C.gold,bold:true,align:'center',alpha:a});
+        M.text(ctx,it.sub,it.x+22,it.y+62,{size:14.2,col:C.ink,lh:24,alpha:a});
+      }else{
+        /* Rainfall -> Hydrograph Q(t) */
+        const gx=it.x+24, gy=it.y+148;
+        M.axes(ctx,gx+14,gy+62,292,50,{col:C.mut,xLab:'t',yLab:'Q',prog:a});
+        const qh=[];for(let k=0;k<=30;k++){const u=k/30;qh.push([gx+14+u*276,gy+62-42*Math.exp(-Math.pow((u-.44)/.19,2))])}
+        M.path(ctx,qh,{col:C.violet,lw:3,glow:act,alpha:a});
+        M.text(ctx,it.sub,it.x+22,it.y+58,{size:14.2,col:C.ink,lh:24,alpha:a});
+      }
+    });
+  }
+});
+
 
 /* ---------- Player ---------- */
 const stage=$('#stage'),cv=$('#cv'),ctx=cv.getContext('2d');
@@ -2818,7 +3530,8 @@ function fit(){
 }
 new ResizeObserver(fit).observe(stage);fit();
 
-let ci=0,si=0,st=0,sa=0,dur=8,playing=false,voice=true,thinkOn=true,fOnly=false;
+let ci=0,si=0,st=0,sa=0,dur=8,playing=false,voice=true,thinkOn=true,fOnly=false,nOnly=false;
+const matchFilter=c=>(!fOnly||c.f)&&(!nOnly||c.n25);
 let spDone=false,rate=1,T=0,last=performance.now(),spAt=0;
 const THINK=6;
 const canSpeak='speechSynthesis' in window;
@@ -2841,6 +3554,7 @@ const SPK={
     [/Δx \/ \(u \+ c\)/g,'Delta x durch u plus c'],[/Δx\/\(u\+c\)/g,'Delta x durch u plus c'],
     [/1000 \/ 9/g,'1000 durch 9'],[/1\/8/g,'ein Achtel'],[/2 \/ 8/g,'2 durch 8'],
     [/k_St/g,'k Strickler'],[/ν_T/g,'Ny T'],[/c_μ/g,'c My'],
+    [/φ_neu/g,'Phi neu'],[/φ_ber/g,'Phi berechnet'],[/φ_alt/g,'Phi alt'],[/φ/g,'Phi'],[/α/g,'Alpha'],
     [/l_m/g,'l m'],[/y\+/g,'y plus'],[/y⁺/g,'y plus'],[/u\*/g,'u Stern'],[/τ_w/g,'Tau w'],[/τ_c/g,'Tau c'],
     [/h_v/g,'h v'],[/h_c/g,'h c'],[/h_gr/g,'h Grenz'],[/I_e/g,'I e'],[/I_E/g,'I E'],[/I_s/g,'I s'],[/I_S/g,'I S'],
     [/d_s/g,'d s'],[/d_90/g,'d 90'],[/d90/g,'d 90'],[/d₉₀/g,'d 90'],[/D50\/D90/g,'D 50 und D 90'],[/D50/g,'D 50'],[/D90/g,'D 90'],
@@ -2866,6 +3580,7 @@ const SPK={
     [/Δx \/ \(u \+ c\)/g,'delta x over u plus c'],[/Δx\/\(u\+c\)/g,'delta x over u plus c'],
     [/1000 \/ 9/g,'1000 over 9'],[/1\/8/g,'one eighth'],[/2 \/ 8/g,'2 over 8'],
     [/k_St/g,'k Strickler'],[/ν_T/g,'nu T'],[/c_μ/g,'c mu'],
+    [/φ_new/g,'phi new'],[/φ_calc/g,'phi calculated'],[/φ_old/g,'phi old'],[/φ/g,'phi'],[/α/g,'alpha'],
     [/l_m/g,'l m'],[/y\+/g,'y plus'],[/y⁺/g,'y plus'],[/u\*/g,'u star'],[/τ_w/g,'tau w'],[/τ_c/g,'tau c'],
     [/h_v/g,'h v'],[/h_c/g,'h c'],[/I_e/g,'I e'],[/I_E/g,'I E'],[/I_s/g,'I s'],[/I_S/g,'I S'],
     [/d_s/g,'d s'],[/d_90/g,'d 90'],[/d90/g,'d 90'],[/d₉₀/g,'d 90'],[/D50\/D90/g,'D 50 and D 90'],[/D50/g,'D 50'],[/D90/g,'D 90'],
@@ -2929,7 +3644,7 @@ function next(){
   if(si<CH[ci].s.length-1)go(ci,si+1);
   else if(ci<CH.length-1){
     let nc=ci+1;
-    if(fOnly){while(nc<CH.length&&!CH[nc].f)nc++;if(nc>=CH.length){playing=false;ui();return}}
+    if(fOnly||nOnly){while(nc<CH.length&&!matchFilter(CH[nc]))nc++;if(nc>=CH.length){playing=false;ui();return}}
     go(nc,0);
   }else{playing=false;ui()}
 }
@@ -2937,7 +3652,7 @@ function prev(){
   if(si>0)go(ci,si-1);
   else if(ci>0){
     let pc=ci-1;
-    if(fOnly){while(pc>=0&&!CH[pc].f)pc--;if(pc<0)return}
+    if(fOnly||nOnly){while(pc>=0&&!matchFilter(CH[pc]))pc--;if(pc<0)return}
     go(pc,CH[pc].s.length-1);
   }
 }
@@ -2949,6 +3664,9 @@ function ui(){
   const cf=$('#chf');
   cf.hidden=!c.f;
   cf.textContent=L('Formel können','Memorize formula');
+  const cn=$('#chn25');
+  cn.hidden=!c.n25;
+  cn.textContent=L('Neu 2025','New 2025');
   const fl=flag(), cm=$('#chm');
   if(fl==='q'){cm.className='qbadge';cm.textContent=L('Prüfungsfrage','Exam question')}
   else{cm.className='abadge';cm.textContent=L('Lösung · Schritt ','Answer · Step ')+si+'/'+(c.s.length-1)}
@@ -2960,7 +3678,7 @@ function ui(){
   $('#qlab').textContent=L(`Original-Prüfungsfrage ${c.n} (${txt(c.r)})`,`Exam Question ${c.n} (${txt(c.r)})`);
   $('#qfull').textContent=L(c.qde,c.qen);
   $('#trh').textContent=`${c.n}. ${txt(c.t)}`;
-  $('#trr').textContent=txt(c.r)+(c.f?L(' · ★ Formel auswendig lernen',' · ★ Memorize formula'):'');
+  $('#trr').textContent=txt(c.r)+(c.f?L(' · ★ Formel auswendig lernen',' · ★ Memorize formula'):'')+(c.n25?L(' · Neu aus Prüfung 16.12.2025',' · New from exam 16.12.2025'):'');
 
   $('#trl').innerHTML=c.s.map((s,i)=>{
     const tag=s[3]==='q'?`<span class="st-tag st-q">${L('FRAGE','QUESTION')}</span>`:`<span class="st-tag st-a">${L('SCHRITT','STEP')} ${i}</span>`;
@@ -2968,15 +3686,16 @@ function ui(){
   }).join('');
 
   $('#toc').innerHTML=CH.map((h,i)=>{
-    if(fOnly&&!h.f)return '';
+    if(!matchFilter(h))return '';
     const ftag=h.f?`<span class="ftag">${L('Formel','Formula')}</span>`:'';
-    return `<li class="${i===ci?'on':''}"><button data-c="${i}"><span class="num">${h.n}</span><span>${txt(h.t)}${ftag}</span></button></li>`;
+    const ntag=h.n25?`<span class="ntag">2025</span>`:'';
+    return `<li class="${i===ci?'on':''}"><button data-c="${i}"><span class="num">${h.n}</span><span>${txt(h.t)}${ftag}${ntag}</span></button></li>`;
   }).join('');
   const activeToc=$('#toc .on'), tocBox=$('.toc');
   if(activeToc&&tocBox&&!EMB){activeToc.scrollIntoView({block:'nearest',behavior:'smooth'})}
   else if(activeToc&&tocBox){const r=activeToc.offsetTop,h=activeToc.offsetHeight;if(r<tocBox.scrollTop)tocBox.scrollTop=r;else if(r+h>tocBox.scrollTop+tocBox.clientHeight)tocBox.scrollTop=r+h-tocBox.clientHeight}
 
-  $('#tl').innerHTML=CH.map((h,i)=>`<div class="seg${i===ci?' on':''}${h.f?' fmark':''}" data-c="${i}" style="flex-grow:${h.s.length}"><i></i></div>`).join('');
+  $('#tl').innerHTML=CH.map((h,i)=>`<div class="seg${i===ci?' on':''}${h.f?' fmark':''}${h.n25?' nmark':''}" data-c="${i}" style="flex-grow:${h.s.length}"><i></i></div>`).join('');
   const done=gIdx()+1;
   $('#cnt').textContent=`Q${c.n} · ${done}/${total}`;
   $('#tl').setAttribute('aria-valuenow',done);
@@ -2985,6 +3704,7 @@ function ui(){
   $('#voice').setAttribute('aria-pressed',voice);
   $('#thinkTog').setAttribute('aria-pressed',thinkOn);
   $('#fOnly').setAttribute('aria-pressed',fOnly);
+  $('#nOnly').setAttribute('aria-pressed',nOnly);
   fillTL();
 }
 function fillTL(){
@@ -3025,7 +3745,8 @@ $('#spd').onchange=e=>{
 };
 $('#voice').onclick=()=>{voice=!voice;if(voice&&playing)speak(stepText(),true);else hush();ui()};
 $('#thinkTog').onclick=()=>{thinkOn=!thinkOn;ui()};
-$('#fOnly').onclick=()=>{fOnly=!fOnly;if(fOnly&&!CH[ci].f){const idx=CH.findIndex(c=>c.f);if(idx>=0)go(idx,0);else ui()}else ui()};
+$('#fOnly').onclick=()=>{fOnly=!fOnly;if(fOnly)nOnly=false;if(!matchFilter(CH[ci])){const idx=CH.findIndex(matchFilter);if(idx>=0)go(idx,0);else ui()}else ui()};
+$('#nOnly').onclick=()=>{nOnly=!nOnly;if(nOnly)fOnly=false;if(!matchFilter(CH[ci])){const idx=CH.findIndex(matchFilter);if(idx>=0)go(idx,0);else ui()}else ui()};
 $('#toc').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.c,0)};
 $('#trl').onclick=e=>{const b=e.target.closest('button');if(b)go(ci,+b.dataset.s)};
 $('#tl').onclick=e=>{
